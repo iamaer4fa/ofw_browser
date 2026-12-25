@@ -10,11 +10,13 @@ OFW Browser — Home Dashboard
 
 **Short Description**
 
-A new-tab dashboard for OFWs with local services, money tools, budgeting, and on-demand scam checks.
+A new-tab dashboard for OFWs with local services, money tools, Philippine news, social links, and on-demand scam checks.
 
 **Detailed Description**
 
-Keep a little piece of home close, wherever work takes you. OFW Browser — Home Dashboard brings Manila time, work-country labor resources, Philippine OFW services, money tools, adjustable text size, light/dark themes, and practical safety checks together on every new tab. Six icon-led quick links beneath the search header stay available as you scroll and take you straight to exchange rates, transfer comparisons, safety checks, budgeting, OFW support, and official services. A compact **Top** button appears after scrolling or selecting a feature link. Use Ctrl+K or Command+K to focus the web search bar.
+Keep a little piece of home close, wherever work takes you. OFW Browser — Home Dashboard brings Manila time, work-country labor resources, Philippine OFW services, money tools, adjustable text size, light/dark themes, and practical safety checks together on every new tab. Eight icon-led quick links beneath the search header stay available as you scroll and take you straight to exchange rates, transfer comparisons, safety checks, budgeting, OFW support, official services, Philippines news, and social links. A compact **Top** button appears after scrolling or selecting a feature link. Use Ctrl+K or Command+K to focus the web search bar.
+
+Open the news page for current headlines and short publisher-provided descriptions from Inquirer, Rappler, and Philstar, grouped by topic. The extension does not generate or verify news summaries; follow the source link to read the full story. A separate social-links page collects official links for Facebook, Messenger, Instagram, TikTok, X, Threads, Viber, and WhatsApp, with a reminder to protect account details and verify unexpected requests.
 
 Check the current time in Manila and your work destination. When both use Manila time, the dashboard shows one clock instead of repeating it. The dashboard makes a best-effort country guess from your device time zone; choose or change your destination whenever needed. For supported destinations, open the local labor agency alongside Philippine Embassy, DMW, and OWWA support. Search the compact exchange-rate table by currency code or name, see popular currencies highlighted, and estimate a conversion to pesos.
 
@@ -30,7 +32,7 @@ Productivity
 
 **Single Purpose**
 
-Provides overseas Filipino workers with a personal new-tab dashboard that brings destination-country and Philippine support resources, money-planning tools, and user-initiated local scam-awareness checks together in one place.
+Provides overseas Filipino workers with a personal new-tab dashboard for destination-country and Philippine support, money planning, local scam awareness, Philippine news, and social links.
 
 **Primary Language**
 
@@ -57,6 +59,9 @@ The store and extension icons are present at 16×16, 48×48, and 128×128 PNG si
 | `activeTab` | permissions | Grants temporary access to the current page only after the user opens the extension and requests **Scan this page**. The extension does not continuously monitor tabs or request standing access to websites. |
 | `scripting` | permissions | Runs a one-time read on the active page after the user's scan request to collect up to 50,000 characters of visible text, the page's declared language, and up to 40 links. The extension analyzes this data locally and does not save or transmit it. |
 | `https://open.er-api.com/*` | host_permissions | Requests public PHP-based exchange-rate data from open.er-api.com for the dashboard's indicative rates and conversion estimate. The request does not include the user's transfer amount, budget, or page contents; the service may receive ordinary connection metadata such as the IP address. |
+| `https://newsinfo.inquirer.net/*` | host_permissions | Fetches Inquirer's public RSS feed only when the user opens or refreshes the Philippines news page; used to display attributed headlines and publisher descriptions. The feed request contains no user-entered data. |
+| `https://www.rappler.com/*` | host_permissions | Fetches Rappler's public RSS feed only when the user opens or refreshes the Philippines news page; used to display attributed headlines and publisher descriptions. The feed request contains no user-entered data. |
+| `https://www.philstar.com/*` | host_permissions | Fetches Philstar's public RSS feed only when the user opens or refreshes the Philippines news page; used to display attributed headlines and publisher descriptions. The feed request contains no user-entered data. |
 
 ## Privacy & Data Use
 
@@ -64,7 +69,7 @@ The store and extension icons are present at 16×16, 48×48, and 128×128 PNG si
 
 The extension does not transmit user data to the developer, run analytics, or maintain a user-data server. Destination selection, display preferences, and cached exchange rates are stored in local extension storage. The optional local budget profile stores a user-chosen nickname and salt as metadata; users are asked not to enter real names or email addresses. Budget targets and expenses are encrypted before persistent storage. Earlier plaintext budget entries are migrated when the first profile is created and the legacy storage entry is removed before the budget is unlocked. A passphrase is processed locally to unlock the profile; the extension never saves or transmits it, and it cannot be recovered if forgotten. A derived unlock key is kept only in browser-session memory and removed on lock or browser shutdown. Budget details are decrypted in memory while unlocked. Profiles are scoped to one browser profile and do not sync. A user-requested page scan reads visible page text, declared language metadata, and up to 40 links locally; pasted messages are also checked locally. Scan inputs and remittance/provider quote amounts are not stored or transmitted.
 
-The extension fetches public rates from open.er-api.com. The request contains no user-entered amount, account details, budget entries, provider quote details, or browsing data. As with other network requests, the service may receive connection metadata such as the requesting IP address. A search query submitted from the dashboard is sent to Google through a normal browser navigation. Users who open remittance, government, or labor-service links are subject to those sites' privacy practices; affiliate URLs may contain referral identifiers.
+The extension fetches public rates from open.er-api.com. The request contains no user-entered amount, account details, budget entries, provider quote details, or browsing data. When users open or refresh the news page, the extension requests public RSS feeds from Inquirer, Rappler, and Philstar. Those feed requests do not include user-entered data, but the publishers may receive ordinary connection metadata such as the requesting IP address. News feed contents are not saved; headlines and short publisher-provided descriptions are shown with source attribution and links, without generated summaries or verification. A search query submitted from the dashboard is sent to Google through a normal browser navigation. Users who open remittance, government, labor, news, or social-service links are subject to those sites' privacy practices; affiliate URLs may contain referral identifiers.
 
 | Data Type | Collected by extension? | Transmitted by extension? | Purpose | Shared with third parties? |
 |-----------|-------------------------|----------------------------|---------|---------------------------|
@@ -110,6 +115,7 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
 | 0.4.7 | 2026-12-25 | Added a compact back-to-top button after scrolling or using the sticky feature navigation. | Draft |
+| 0.4.8 | 2026-12-25 | Added a topic-grouped Philippines news page with publisher-attributed RSS excerpts, a social-platform directory, narrowly scoped publisher host permissions, and return-to-top controls on resource pages. | Draft |
 | 0.4.6 | 2026-12-25 | Added categorized remittance provider links, recipient and investment scam warning, and a three-offer quote comparison for rate, fee, recipient PHP, delivery, and payout method. | Draft |
 | 0.4.5 | 2026-12-25 | Refined the dashboard with a compact sticky header and quick links, searchable exchange-rate table, consolidated Manila clock, and roomier currency selector; removed the direct-support link. | Draft |
 | 0.4.4 | 2026-12-25 | Enabled Firefox for Android add-on compatibility and documented the mobile new-tab limitation and dashboard launch path. | Draft |
@@ -123,7 +129,7 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 
 ## Browser Compatibility
 
-- **Google Chrome**: Manifest V3 new-tab override, storage, action metadata, and scoped host permission are Chromium-compatible.
+- **Google Chrome**: Manifest V3 new-tab override, storage, action metadata, and scoped host permissions are Chromium-compatible.
 - **Microsoft Edge**: Uses Chromium extension APIs and the supported new-tab override. Load the folder through `edge://extensions` with Developer mode enabled; submit a ZIP through Microsoft Edge Add-ons Partner Center for store distribution.
 - **Mozilla Firefox 140+ desktop / Firefox for Android 142+**: Uses the supported WebExtension APIs. Standard Firefox releases require Mozilla-signed add-ons; the development ZIP is not directly installable. Submit the package to [addons.mozilla.org](https://addons.mozilla.org/developers/) and install the signed XPI returned by AMO. The manifest declares Android support from 142, where Firefox supports the required data-collection declaration. Firefox for Android does **not** support [`chrome_url_overrides.newtab`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/chrome_url_overrides), so the dashboard will not replace new tabs there; open the add-on action from Firefox's menu and use **Open OFW Home dashboard**. For desktop temporary testing, use `about:debugging#/runtime/this-firefox` and select `manifest.json`. The Gecko ID must be a stable, unique ID controlled by the publisher; avoid a personal email address because the ID is public package metadata. See MDN's [`browser_specific_settings`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) for the Android compatibility entry.
 
@@ -136,7 +142,7 @@ The dashboard layout adapts to narrow screens, but mobile browser extension supp
 1. Create a Chrome Web Store developer account in the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) and complete the current account setup.
 2. Confirm the manifest version, feature description, permissions, privacy disclosures, and support contact. Set a public, stable privacy-policy URL; the policy and dashboard disclosures must match.
 3. Use the included 128×128 PNG store icon. Capture at least one current 1280×800 or 640×400 screenshot showing the actual extension UI, not a mockup; refresh additional screenshots if desired.
-4. From the `browser_extension` directory, create a ZIP containing the runtime files only: `manifest.json`, `newtab.html`, `newtab.js`, `budget-crypto.js`, `styles.css`, `scam-check.js`, `popup.html`, `popup.js`, `popup.css`, and the `icons/` PNGs referenced by the manifest. Exclude `CHROMEWEBSTORE.md`, `PRIVACY.md`, preview images, development files, and unrelated files.
+4. From the `browser_extension` directory, create a ZIP containing the runtime files only: `manifest.json`, `newtab.html`, `newtab.js`, `news.html`, `news.js`, `social.html`, `resource-pages.js`, `budget-crypto.js`, `styles.css`, `scam-check.js`, `popup.html`, `popup.js`, `popup.css`, and the `icons/` PNGs referenced by the manifest. Exclude `CHROMEWEBSTORE.md`, `PRIVACY.md`, preview images, development files, and unrelated files.
 5. Upload the ZIP in the dashboard, complete Store Listing, Privacy, and Distribution sections, then submit it for review. Review and publishing times vary; check the dashboard for status or requested changes.
 6. Before each update, increase `version` in `manifest.json`, refresh listing/screenshots if needed, and upload a new ZIP.
 
@@ -165,5 +171,6 @@ Official instructions: [Signing and distribution overview](https://extensionwork
 
 - Exchange rates are indicative and are not a promise of the rate available from any remittance provider.
 - The local budget profile is not cloud authentication or a verified identity. Encryption is passphrase-based, not tied to a browser or hardware key; a copied encrypted record can be decrypted elsewhere if the passphrase is known. Encryption cannot protect data while the profile is unlocked or from malware or an operating-system-level compromise; copied encrypted data may also be subject to offline passphrase guessing.
+- Review the news publishers' current RSS reuse and attribution terms before public distribution. The extension displays short feed descriptions with source links, but availability of an RSS feed alone does not grant a redistribution license.
 - Publisher identity, monitored support contact, public privacy-policy URL, and current store screenshots must be completed before submission. The local privacy file is not itself a public policy URL.
 - The current Gecko ID is an email address. Replace it with a stable, non-personal unique ID before first signing if you do not want that address exposed; changing it after release creates a different add-on.

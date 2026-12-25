@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25
 
-OFW Browser — Home Dashboard provides Manila and destination clocks, indicative exchange rates, a remittance estimate and user-entered quote comparison, local budget tracking, on-demand scam and language-mismatch checks, display preferences, and links to local labor and Philippine OFW services.
+OFW Browser — Home Dashboard provides Manila and destination clocks, indicative exchange rates, a remittance estimate and user-entered quote comparison, local budget tracking, on-demand scam and language-mismatch checks, display preferences, Philippine news briefs, social-platform links, and links to local labor and Philippine OFW services.
 
 ## Information and local storage
 
@@ -20,7 +20,13 @@ Pasted message text is checked locally and is not stored. When the user opens th
 
 The remittance amount and manually entered provider quote details (exchange rate, fee, recipient PHP amount, delivery estimate, and payout method) are used only in the open dashboard to calculate an indicative conversion and compare the entries. They are not saved or included in network requests. Comparison results are based only on what the user enters; they are not live provider prices or recommendations.
 
-When you submit a non-URL in the dashboard search field, your search query is sent to Google through a normal browser navigation so Google can return results. The extension does not save the query; Google's own privacy terms apply. Opening a URL or one of the dashboard's external service links also sends a normal browser request to that destination.
+## Philippine news feeds
+
+When you open the news page or choose **Refresh news**, the extension requests public RSS feeds from Inquirer (`newsinfo.inquirer.net`), Rappler (`www.rappler.com`), and Philstar (`www.philstar.com`). The requests do not include your search history, location, selected work destination, or other user-entered information. The publishers may receive ordinary connection metadata, such as your IP address, under their own privacy practices. The extension displays publisher headlines and short feed descriptions, grouped by simple topic matching; it does not generate summaries, save feed content, or verify stories. Opening a story takes you to the publisher, which then handles that request under its own terms.
+
+The social-links page is static. A platform receives a normal browser request only if you choose to open its link. The extension does not send your social-media messages, account details, or activity to those services.
+
+When you submit a non-URL in the dashboard search field, your search query is sent to Google through a normal browser navigation so Google can return results. The extension does not save the query; Google's own privacy terms apply. Opening a URL, news story, or one of the dashboard's external service links also sends a normal browser request to that destination.
 
 ## Exchange-rate service
 

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Philippines News Brief | OFW Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container resource-container">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="resource-header">
+      <a class="brand resource-brand" href="newtab.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <span class="brand-name">OFW <strong>Home</strong></span>
+          <span class="brand-tagline">Your little corner of home</span>
+        </span>
+      </a>
+      <nav class="resource-nav" aria-label="Resource pages">
+        <a href="newtab.html">Dashboard</a>
+        <a href="news.html" aria-current="page">Philippines News</a>
+        <a href="social.html">Social Links</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="resource-intro" aria-labelledby="news-title">
+        <p class="eyebrow">From home, in brief</p>
+        <h1 id="news-title">Philippines news</h1>
+        <p>Recent headlines from Inquirer, Rappler, and Philstar, grouped into useful topics for kababayans abroad.</p>
+      </section>
+
+      <section class="section-card news-controls" aria-labelledby="news-updates-heading">
+        <div>
+          <p class="eyebrow">Publisher feeds</p>
+          <h2 id="news-updates-heading">Latest available updates</h2>
+        </div>
+        <div class="news-refresh-group">
+          <p id="news-status" role="status" aria-live="polite">Loading publisher feeds...</p>
+          <button id="news-refresh" class="btn-small" type="button">Refresh news</button>
+        </div>
+        <p class="news-disclosure">Headlines and brief descriptions come from publisher RSS feeds and are shortened for display. We do not generate or verify news summaries. Topic groups use simple keyword matching; open the original story for context. Feed availability and coverage can change.</p>
+        <ul id="news-feed-status" class="news-feed-status" aria-label="Publisher feed status"></ul>
+        <p class="news-updated">Last checked: <time id="news-updated-at">Not yet</time></p>
+      </section>
+
+      <div id="news-topics" class="news-topics" aria-live="off">
+        <section class="section-card news-section" aria-labelledby="topic-latest-heading">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow">The latest</p>
+              <h2 id="topic-latest-heading">Top stories</h2>
+            </div>
+            <span class="news-topic-note">Across selected publishers</span>
+          </div>
+          <ul id="news-latest" class="news-story-list"></ul>
+          <p id="news-latest-empty" class="news-empty" hidden>No stories are available right now.</p>
+        </section>
+
+        <section class="section-card news-section" aria-labelledby="topic-ofw-heading">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow">Working abroad</p>
+              <h2 id="topic-ofw-heading">OFW & migration</h2>
+            </div>
+          </div>
+          <ul id="news-ofw" class="news-story-list"></ul>
+          <p id="news-ofw-empty" class="news-empty" hidden>No related stories were found in the current feeds.</p>
+        </section>
+
+        <section class="section-card news-section" aria-labelledby="topic-economy-heading">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow">Money & livelihood</p>
+              <h2 id="topic-economy-heading">Economy & cost of living</h2>
+            </div>
+          </div>
+          <ul id="news-economy" class="news-story-list"></ul>
+          <p id="news-economy-empty" class="news-empty" hidden>No related stories were found in the current feeds.</p>
+        </section>
+
+        <section class="section-card news-section" aria-labelledby="topic-safety-heading">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow">Stay informed</p>
+              <h2 id="topic-safety-heading">Weather & public safety</h2>
+            </div>
+          </div>
+          <ul id="news-safety" class="news-story-list"></ul>
+          <p id="news-safety-empty" class="news-empty" hidden>No related stories were found in the current feeds.</p>
+        </section>
+
+        <section class="section-card news-section" aria-labelledby="topic-community-heading">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow">Life in the Philippines</p>
+              <h2 id="topic-community-heading">Health & community</h2>
+            </div>
+          </div>
+          <ul id="news-community" class="news-story-list"></ul>
+          <p id="news-community-empty" class="news-empty" hidden>No related stories were found in the current feeds.</p>
+        </section>
+      </div>
+    </main>
+
+    <button id="resource-back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+      <span>Top</span>
+    </button>
+
+    <footer class="resource-footer">
+      <p>News sources: <a href="https://newsinfo.inquirer.net/feed" target="_blank" rel="noopener noreferrer">Inquirer RSS</a>, <a href="https://www.rappler.com/feed/" target="_blank" rel="noopener noreferrer">Rappler RSS</a>, and <a href="https://www.philstar.com/rss/headlines" target="_blank" rel="noopener noreferrer">Philstar RSS</a>. Each publisher retains its own content and policies.</p>
+      <p id="resource-preferences-status" class="resource-preferences-status" role="status" aria-live="polite"></p>
+    </footer>
+  </div>
+  <script src="resource-pages.js"></script>
+  <script src="news.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "OFW Browser — Home Dashboard",
-  "version": "0.4.7",
-  "description": "An OFW dashboard with destination services, money tools, and local scam and language checks.",
+  "version": "0.4.8",
+  "description": "An OFW dashboard with destination services, money tools, Philippine news, and local scam checks.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
@@ -17,7 +17,10 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://open.er-api.com/*"
+    "https://open.er-api.com/*",
+    "https://newsinfo.inquirer.net/*",
+    "https://www.rappler.com/*",
+    "https://www.philstar.com/*"
   ],
   "action": {
     "default_title": "OFW Browser",
