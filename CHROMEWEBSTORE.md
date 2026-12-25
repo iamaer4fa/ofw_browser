@@ -14,15 +14,15 @@ A new-tab dashboard for OFWs with local services, money tools, budgeting, and on
 
 **Detailed Description**
 
-Keep a little piece of home close, wherever work takes you. OFW Browser — Home Dashboard brings Manila time, work-country labor resources, Philippine OFW services, money tools, adjustable text size, light/dark themes, and practical safety checks together on every new tab. Six quick links beneath the welcome message take you straight to exchange rates, transfer comparisons, safety checks, budgeting, OFW support, and official services.
+Keep a little piece of home close, wherever work takes you. OFW Browser — Home Dashboard brings Manila time, work-country labor resources, Philippine OFW services, money tools, adjustable text size, light/dark themes, and practical safety checks together on every new tab. Six icon-led quick links beneath the search header stay available as you scroll and take you straight to exchange rates, transfer comparisons, safety checks, budgeting, OFW support, and official services. Use Ctrl+K or Command+K to focus the web search bar.
 
-Check the current time in Manila and your work destination. The dashboard makes a best-effort country guess from your device time zone; choose or change your destination whenever needed. For supported destinations, open the local labor agency alongside Philippine Embassy, DMW, and OWWA support. See indicative exchange rates for supported destination currencies and estimate a conversion to pesos.
+Check the current time in Manila and your work destination. When both use Manila time, the dashboard shows one clock instead of repeating it. The dashboard makes a best-effort country guess from your device time zone; choose or change your destination whenever needed. For supported destinations, open the local labor agency alongside Philippine Embassy, DMW, and OWWA support. Search the compact exchange-rate table by currency code or name, see popular currencies highlighted, and estimate a conversion to pesos.
 
 Compare provider quotes by entering the final PHP amount each provider says your recipient will receive after fees. Track a monthly spending target and expenses in an optional local budget profile protected by a passphrase. Earlier budget data is migrated and encrypted when the first profile is created. No email or cloud account is required; the passphrase is not saved, and a forgotten passphrase cannot be recovered. For a quick safety check, paste a suspicious message in the dashboard, or click the extension toolbar icon and choose “Scan this page” to check visible text, the page's declared language, and up to 40 links on the current page. An unfamiliar language compared with English, Filipino languages, and the selected work-country language is a caution—not proof of fraud. This language check is approximate; the URL alone cannot disclose a page's language. The overall check looks for common red flags; it is not antivirus, does not use live threat intelligence, and cannot prove a message or page is safe.
 
-Your destination, display preferences, and exchange-rate cache stay in local browser storage. Budget targets and expenses are encrypted locally and are available only after unlocking the local profile in that browser profile; they do not sync to other devices. The optional username and encryption salt are stored locally, but the passphrase is not saved or transmitted. Losing the passphrase means the budget cannot be recovered. A page check runs only after you request it; page text, language metadata, links, remittance amounts, and provider quotes are not sent or saved by the extension. Country detection uses the device time zone and may be wrong; it does not access GPS or contact a location service. Exchange-rate updates contact open.er-api.com, which may process standard connection metadata under its own policies. Opening provider or donation links takes you to third-party sites with their own privacy terms.
+Your destination, display preferences, and exchange-rate cache stay in local browser storage. Budget targets and expenses are encrypted locally and are available only after unlocking the local profile in that browser profile; they do not sync to other devices. The optional username and encryption salt are stored locally, but the passphrase is not saved or transmitted. Losing the passphrase means the budget cannot be recovered. A page check runs only after you request it; page text, language metadata, links, remittance amounts, and provider quotes are not sent or saved by the extension. Country detection uses the device time zone and may be wrong; it does not access GPS or contact a location service. Exchange-rate updates contact open.er-api.com, which may process standard connection metadata under its own policies. Opening provider, government, or labor-service links takes you to third-party sites with their own privacy terms.
 
-Transfer-service links are optional. Some are referral links; the author may earn a commission or reward where offered, helping fund the free extension. The Remitly link is for businesses, not individual transfers. You may also choose to support the author directly. Verify the provider's current rates, fees, and eligibility before sending money.
+Transfer-service links are optional. Some are referral links; the author may earn a commission or reward where offered, helping fund the free extension. The Remitly link is for businesses, not individual transfers. Verify the provider's current rates, fees, and eligibility before sending money.
 
 **Category**
 
@@ -30,7 +30,7 @@ Productivity
 
 **Single Purpose**
 
-Provides overseas Filipino workers a new-tab dashboard for destination-country services, Philippine support, money planning, and user-initiated local scam red-flag checks.
+Provides overseas Filipino workers with a personal new-tab dashboard that brings destination-country and Philippine support resources, money-planning tools, and user-initiated local scam-awareness checks together in one place.
 
 **Primary Language**
 
@@ -41,7 +41,7 @@ English
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon | 128×128 PNG | ✅ Ready | `icons/icon-128.png` |
-| Screenshot 1 | 1280×800 or 640×400 | 🟡 Needs update | Refresh the dashboard screenshot to show the redesigned quick-access navigation, appearance controls, and scanner |
+| Screenshot 1 | 1280×800 or 640×400 | 🟡 Needs update | Refresh the dashboard screenshot to show the compact search header, quick links, time zones, and searchable exchange-rate table |
 | Screenshot 2 | 1280×800 or 640×400 | ⬜ Not created | Show exchange rates and the remittance estimator with a sample amount |
 | Screenshot 3 | 1280×800 or 640×400 | ⬜ Not created | Show the Philippine services and support links |
 | Small Promo Tile | 440×280 | ⬜ Not created | |
@@ -53,10 +53,10 @@ The store and extension icons are present at 16×16, 48×48, and 128×128 PNG si
 
 | Permission | Type | Justification |
 |------------|------|---------------|
-| `storage` | permissions | Saves the chosen destination, display preferences, recent exchange-rate cache, local budget-profile metadata, and encrypted budget entries in the browser profile. Temporary unlock material is held only in browser-session memory. |
-| `https://open.er-api.com/*` | host_permissions | Retrieves the public exchange-rate data displayed in the dashboard and used for the on-page PHP estimate. No remittance amount is included in the request. |
-| `activeTab` | permissions | Grants temporary access to the current page only after the user clicks the extension toolbar icon, so the user can request a local safety check. |
-| `scripting` | permissions | Reads visible text, the declared language, and up to 40 links from the active page after the user requests a scan; the data is processed locally and is not saved or transmitted. |
+| `storage` | permissions | Stores the user's chosen work destination, theme and text-size preferences, and cached exchange rates in the browser profile. If the user opts into budgeting, it also stores the local profile metadata and encrypted budget records; temporary unlock material is kept in browser-session storage. The extension does not sync this information to a cloud account. |
+| `activeTab` | permissions | Grants temporary access to the current page only after the user opens the extension and requests **Scan this page**. The extension does not continuously monitor tabs or request standing access to websites. |
+| `scripting` | permissions | Runs a one-time read on the active page after the user's scan request to collect up to 50,000 characters of visible text, the page's declared language, and up to 40 links. The extension analyzes this data locally and does not save or transmit it. |
+| `https://open.er-api.com/*` | host_permissions | Requests public PHP-based exchange-rate data from open.er-api.com for the dashboard's indicative rates and conversion estimate. The request does not include the user's transfer amount, budget, or page contents; the service may receive ordinary connection metadata such as the IP address. |
 
 ## Privacy & Data Use
 
@@ -64,7 +64,7 @@ The store and extension icons are present at 16×16, 48×48, and 128×128 PNG si
 
 The extension does not transmit user data to the developer, run analytics, or maintain a user-data server. Destination selection, display preferences, and cached exchange rates are stored in local extension storage. The optional local budget profile stores a user-chosen nickname and salt as metadata; users are asked not to enter real names or email addresses. Budget targets and expenses are encrypted before persistent storage. Earlier plaintext budget entries are migrated when the first profile is created and the legacy storage entry is removed before the budget is unlocked. A passphrase is processed locally to unlock the profile; the extension never saves or transmits it, and it cannot be recovered if forgotten. A derived unlock key is kept only in browser-session memory and removed on lock or browser shutdown. Budget details are decrypted in memory while unlocked. Profiles are scoped to one browser profile and do not sync. A user-requested page scan reads visible page text, declared language metadata, and up to 40 links locally; pasted messages are also checked locally. Scan inputs and remittance/provider quote amounts are not stored or transmitted.
 
-The extension fetches public rates from open.er-api.com. The request contains no user-entered amount, account details, budget entries, or browsing data. As with other network requests, the service may receive connection metadata such as the requesting IP address. A search query submitted from the dashboard is sent to Google through a normal browser navigation. Users who open affiliate, donation, government, or labor-service links are subject to those sites' privacy practices; affiliate URLs may contain referral identifiers.
+The extension fetches public rates from open.er-api.com. The request contains no user-entered amount, account details, budget entries, or browsing data. As with other network requests, the service may receive connection metadata such as the requesting IP address. A search query submitted from the dashboard is sent to Google through a normal browser navigation. Users who open affiliate, government, or labor-service links are subject to those sites' privacy practices; affiliate URLs may contain referral identifiers.
 
 | Data Type | Collected by extension? | Transmitted by extension? | Purpose | Shared with third parties? |
 |-----------|-------------------------|----------------------------|---------|---------------------------|
@@ -88,7 +88,7 @@ The extension fetches public rates from open.er-api.com. The request contains no
 
 **Privacy Policy URL**
 
-Not published yet. Host `PRIVACY.md` at a stable public URL and enter that URL in the Chrome Developer Dashboard before submission. Replace its support-contact placeholder first.
+https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 
 ## Distribution
 
@@ -101,7 +101,7 @@ Not published yet. Host `PRIVACY.md` at a stable public URL and enter that URL i
 
 **Contact Email**: [Add a monitored support email]
 
-**Support URL / Email**: [Add a public support page or email]
+**Support URL / Email**: https://github.com/iamaer4fa/ofw_browser/issues
 
 **Homepage URL**: [Add project homepage, if available]
 
@@ -109,6 +109,7 @@ Not published yet. Host `PRIVACY.md` at a stable public URL and enter that URL i
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.4.5 | 2026-12-25 | Refined the dashboard with a compact sticky header and quick links, searchable exchange-rate table, consolidated Manila clock, and roomier currency selector; removed the direct-support link. | Draft |
 | 0.4.4 | 2026-12-25 | Enabled Firefox for Android add-on compatibility and documented the mobile new-tab limitation and dashboard launch path. | Draft |
 | 0.4.3 | 2026-12-25 | Restored feature icons and refined spacing in the quick-access navigation. | Draft |
 | 0.4.2 | 2026-12-25 | Refined quick-access navigation for a cleaner, more usable dashboard on desktop and mobile. | Draft |

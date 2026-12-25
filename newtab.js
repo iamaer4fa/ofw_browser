@@ -27,6 +27,7 @@ const BUDGET_SESSION_KEY = "ofw_budget_unlocked_session";
 const BUDGET_RECORD_PREFIX = "ofw_budget_encrypted_";
 const THEME_KEY = "ofw_theme_preference";
 const FONT_SIZE_KEY = "ofw_font_size";
+const POPULAR_CURRENCIES = new Set(["USD", "SAR", "AED", "EUR", "GBP"]);
 const extensionApi = globalThis.browser ?? globalThis.chrome;
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const DESTINATIONS = [
@@ -58,6 +59,7 @@ let budgetProfileStore = { version: 1, profiles: [], legacyOwnerId: null };
 let activeBudgetProfile = null;
 let budgetEncryptionKey = null;
 let budgetRegistrationMode = false;
+let fxFilterAnnouncementTimeout;
 
 function applyThemePreference(preference) {
   const theme = ["light", "dark"].includes(preference) ? preference : "system";
@@ -256,6 +258,7 @@ function updateClocks() {
   const now = new Date();
   const localTz = getSelectedTimeZone();
   const destination = getSelectedDestination();
+  const sameTimeZone = localTz === "Asia/Manila";
   const autoSelected = document.getElementById("timezone-select").value === "auto";
   const selected = document.getElementById("timezone-select").selectedOptions[0];
   const localTzLabel = autoSelected
@@ -263,6 +266,10 @@ function updateClocks() {
       ? `Likely · ${destination.country}`
       : `Device time · ${localTz.replace(/_/g, " ")}`
     : selected?.textContent ?? localTz.replace(/_/g, " ");
+
+  document.getElementById("work-clock").hidden = sameTimeZone;
+  document.getElementById("same-zone-badge").hidden = !sameTimeZone;
+  document.querySelector(".clock-grid").classList.toggle("is-same-zone", sameTimeZone);
 
   const phTime = document.getElementById("ph-time");
   phTime.dateTime = now.toLocaleTimeString("en-GB", {
@@ -314,30 +321,73 @@ function renderRates(phpRates, timestamp, isOfflineFallback = false) {
   grid.replaceChildren();
   currentRates = phpRates;
 
-  CURRENCIES.forEach(({ code, label }) => {
-    if (code === "PHP") return;
-    const rateInCurrencyPerPhp = phpRates[code];
-    if (!Number.isFinite(rateInCurrencyPerPhp) || rateInCurrencyPerPhp <= 0) return;
+  CURRENCIES
+    .filter(({ code }) => code !== "PHP")
+    .sort((first, second) => Number(POPULAR_CURRENCIES.has(second.code)) - Number(POPULAR_CURRENCIES.has(first.code)))
+    .forEach(({ code, label }) => {
+      const rateInCurrencyPerPhp = phpRates[code];
+      if (!Number.isFinite(rateInCurrencyPerPhp) || rateInCurrencyPerPhp <= 0) return;
 
-    const phpValue = 1 / rateInCurrencyPerPhp;
-    const card = document.createElement("div");
-    card.className = "fx-card";
-    const pair = document.createElement("span");
-    pair.className = "fx-pair";
-    pair.textContent = `${code} to PHP`;
-    const rate = document.createElement("strong");
-    rate.className = "fx-rate";
-    rate.textContent = `₱${phpValue.toFixed(2)}`;
-    const description = document.createElement("span");
-    description.className = "visually-hidden";
-    description.textContent = `1 ${label} is approximately ${phpValue.toFixed(4)} Philippine pesos`;
-    card.append(pair, rate, description);
-    grid.appendChild(card);
-  });
+      const phpValue = 1 / rateInCurrencyPerPhp;
+      const row = document.createElement("tr");
+      row.dataset.search = `${code} ${label}`.toLocaleLowerCase();
+      const currencyCell = document.createElement("th");
+      currencyCell.scope = "row";
+      const currencyDetails = document.createElement("div");
+      currencyDetails.className = "fx-currency";
+      const pair = document.createElement("span");
+      pair.className = "fx-pair";
+      pair.textContent = `${code} → PHP`;
+      const description = document.createElement("span");
+      description.className = "fx-currency-name";
+      description.textContent = label;
+      currencyDetails.append(pair, description);
+      if (POPULAR_CURRENCIES.has(code)) {
+        const popular = document.createElement("span");
+        popular.className = "fx-popular";
+        popular.textContent = "Popular";
+        currencyDetails.appendChild(popular);
+      }
+      currencyCell.appendChild(currencyDetails);
+      const rateCell = document.createElement("td");
+      const rate = document.createElement("strong");
+      rate.className = "fx-rate";
+      rate.textContent = `₱${phpValue.toFixed(2)}`;
+      const exactRate = document.createElement("span");
+      exactRate.className = "visually-hidden";
+      exactRate.textContent = `1 ${label} is approximately ${phpValue.toFixed(4)} Philippine pesos`;
+      rateCell.append(rate, exactRate);
+      row.append(currencyCell, rateCell);
+      grid.appendChild(row);
+    });
 
+  filterRates(false);
   const updated = new Date(timestamp).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   status.textContent = isOfflineFallback ? `Saved rates · ${updated}` : `Updated ${updated}`;
   updateRemittanceEstimate();
+}
+
+function filterRates(announce = true) {
+  const query = document.getElementById("fx-filter").value.trim().toLocaleLowerCase();
+  const rows = [...document.getElementById("fx-grid").rows];
+  const visibleCount = rows.filter((row) => {
+    const matches = row.dataset.search.includes(query);
+    row.hidden = !matches;
+    return matches;
+  }).length;
+  const status = document.getElementById("fx-filter-status");
+
+  clearTimeout(fxFilterAnnouncementTimeout);
+  if (!announce || !query) {
+    status.textContent = "";
+    return;
+  }
+
+  fxFilterAnnouncementTimeout = setTimeout(() => {
+    status.textContent = visibleCount
+      ? `${visibleCount} ${visibleCount === 1 ? "currency" : "currencies"} found.`
+      : `No currencies match ${query}.`;
+  }, 250);
 }
 
 async function fetchRates(force = false) {
@@ -902,6 +952,18 @@ document.getElementById("search-form").addEventListener("submit", (event) => {
     : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
   window.location.assign(destination);
 });
+
+document.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    document.getElementById("search-input").focus();
+  }
+});
+
+document.getElementById("search-shortcut").textContent =
+  /Mac|iPhone|iPad|iPod/i.test(navigator.platform) ? "⌘K" : "Ctrl+K";
+
+document.getElementById("fx-filter").addEventListener("input", () => filterRates());
 
 document.getElementById("fx-refresh").addEventListener("click", () => {
   void fetchRates(true);

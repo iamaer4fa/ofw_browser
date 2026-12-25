@@ -9,64 +9,66 @@
 </head>
 <body>
   <div class="container">
-    <header class="header">
-      <div class="brand" aria-label="OFW Home dashboard">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span class="brand-copy">
-          <span class="brand-name">OFW <strong>Home</strong></span>
-          <span class="brand-tagline">Your little corner of home</span>
-        </span>
-      </div>
-      <search class="search-wrap">
-        <form id="search-form" class="search-bar">
-          <label class="visually-hidden" for="search-input">Search the web or enter a website address</label>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Search the web or enter a URL..."
-            autocomplete="off"
-            autofocus
-          />
-          <button type="submit">Search <span aria-hidden="true">→</span></button>
-        </form>
-      </search>
-      <div class="display-controls" role="group" aria-label="Display preferences">
-        <label for="theme-select">
-          Theme
-          <select id="theme-select">
-            <option value="system">Use device setting</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
-        <label for="font-size-select">
-          Text size
-          <select id="font-size-select">
-            <option value="default">Default</option>
-            <option value="large">Large</option>
-            <option value="extra-large">Extra large</option>
-          </select>
-        </label>
-        <span id="display-status" class="visually-hidden" role="status" aria-live="polite"></span>
-      </div>
-    </header>
-
-    <main>
-      <section class="welcome-banner" aria-labelledby="welcome-title">
-        <div>
-          <p class="eyebrow">A little closer to home</p>
-          <h1 id="welcome-title">Kumusta, kabayan?</h1>
-          <p class="welcome-copy">Stay connected to home with trusted local services, money tools, and practical safety checks.</p>
+    <div class="sticky-shell">
+      <header class="header">
+        <div class="brand" aria-label="OFW Home dashboard">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span class="brand-copy">
+            <span class="brand-name">OFW <strong>Home</strong></span>
+            <span class="brand-tagline">Your little corner of home</span>
+          </span>
         </div>
-        <span class="sun-mark" aria-hidden="true">☀</span>
-      </section>
+        <search class="search-wrap">
+          <form id="search-form" class="search-bar">
+            <label class="visually-hidden" for="search-input">Search the web or enter a website address</label>
+            <div class="search-field">
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search the web or enter a URL..."
+                autocomplete="off"
+                aria-keyshortcuts="Control+K Meta+K"
+              />
+              <kbd id="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+            </div>
+            <button type="submit">Search <span aria-hidden="true">→</span></button>
+          </form>
+        </search>
+        <details class="display-settings">
+          <summary class="settings-button">
+            <span class="visually-hidden">Display settings</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M4 7h6m4 0h6M4 17h4m4 0h8" />
+              <circle cx="12" cy="7" r="2" />
+              <circle cx="10" cy="17" r="2" />
+            </svg>
+          </summary>
+          <div class="display-settings-panel">
+            <p class="settings-panel-title">Display settings</p>
+            <div class="display-controls" role="group" aria-label="Display preferences">
+              <label for="theme-select">
+                Theme
+                <select id="theme-select">
+                  <option value="system">Use device setting</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <label for="font-size-select">
+                Text size
+                <select id="font-size-select">
+                  <option value="default">Default</option>
+                  <option value="large">Large</option>
+                  <option value="extra-large">Extra large</option>
+                </select>
+              </label>
+              <span id="display-status" class="visually-hidden" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </details>
+      </header>
 
       <nav class="feature-nav" aria-label="Jump to a dashboard feature">
-        <div class="feature-nav-heading">
-          <p class="feature-nav-title">Quick access</p>
-          <span class="feature-nav-hint feature-nav-hint--wide">Jump to a section</span>
-          <span class="feature-nav-hint feature-nav-hint--narrow">Scroll or swipe for all six</span>
-        </div>
         <ul class="feature-nav-list">
           <li>
             <a class="feature-nav-link feature-nav-link--rates" href="#exchange-rates">
@@ -106,28 +108,40 @@
           </li>
         </ul>
       </nav>
+    </div>
+
+    <main>
+      <section class="welcome-banner" aria-labelledby="welcome-title">
+        <p class="eyebrow">A little closer to home</p>
+        <h1 id="welcome-title">Kumusta, kabayan?</h1>
+        <p class="welcome-copy">Stay connected to home with trusted local services, money tools, and practical safety checks.</p>
+      </section>
 
       <section class="section-card" aria-labelledby="clocks-heading">
         <div class="section-heading clock-heading">
           <div>
             <p class="eyebrow">Across the miles</p>
-            <h2 id="clocks-heading">Your time zones</h2>
+            <h2 id="clocks-heading">Home and work time</h2>
           </div>
           <label class="timezone-control" for="timezone-select">
-            <span>My work destination</span>
+            <span>Work destination</span>
             <select id="timezone-select" aria-describedby="timezone-status"></select>
           </label>
         </div>
         <p id="timezone-status" class="timezone-status" aria-live="polite">Best-effort country guess from your device time zone. It can be wrong; change it anytime.</p>
         <div class="clock-grid">
           <article class="clock-card home-clock">
-            <div class="clock-label"><span class="flag-dot" aria-hidden="true"></span> Philippines <span class="clock-city">Manila</span></div>
+            <div class="clock-label">
+              <span class="flag-dot" aria-hidden="true"></span>
+              <span>Home <span class="clock-city">Manila</span></span>
+              <span id="same-zone-badge" class="same-zone-badge" hidden>Same as Manila</span>
+            </div>
             <time id="ph-time" class="time">--:--</time>
             <p id="ph-date" class="date">Loading local time...</p>
-            <p id="ph-status" class="status-pill">Checking call time...</p>
+            <p id="ph-status" class="status-pill good-time">Checking call time...</p>
           </article>
-          <article class="clock-card away-clock">
-            <div id="local-tz-label" class="clock-label">Your destination</div>
+          <article id="work-clock" class="clock-card away-clock">
+            <div id="local-tz-label" class="clock-label">Work destination</div>
             <time id="local-time" class="time">--:--</time>
             <p id="local-date" class="date">Loading local time...</p>
             <p id="time-diff" class="status-pill neutral">--</p>
@@ -146,7 +160,23 @@
             <button id="fx-refresh" class="btn-small" type="button">Refresh</button>
           </div>
         </div>
-        <div id="fx-grid" class="fx-grid" aria-label="Indicative currency exchange rates"></div>
+        <search class="fx-filter" aria-label="Filter exchange rates">
+          <label for="fx-filter">Filter currencies</label>
+          <input id="fx-filter" type="search" placeholder="Code or currency name" autocomplete="off" />
+        </search>
+        <div class="fx-table-wrap" role="region" aria-label="Indicative exchange rates to Philippine pesos" tabindex="0">
+          <table class="fx-table">
+            <caption class="visually-hidden">Indicative exchange rates against Philippine pesos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Currency pair</th>
+                <th scope="col">Indicative rate</th>
+              </tr>
+            </thead>
+            <tbody id="fx-grid"></tbody>
+          </table>
+        </div>
+        <p id="fx-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
         <div id="money-transfer" class="remit-calculator">
           <div class="calculator-copy">
             <span class="calculator-icon" aria-hidden="true">₱</span>
@@ -185,7 +215,6 @@
           <div class="affiliate-links">
             <a class="affiliate-link" href="https://wise.com/invite/ahpc/echaviar" target="_blank" rel="sponsored noopener noreferrer">Wise · personal transfers <span aria-hidden="true">↗</span></a>
             <a class="affiliate-link" href="https://remitly.com/us/en/business?utm_source=receiver_app&amp;utm_medium=referral&amp;utm_campaign=refer_a_business&amp;rr=92ff7ca5" target="_blank" rel="sponsored noopener noreferrer">Remitly · business transfers only <span aria-hidden="true">↗</span></a>
-            <a class="affiliate-link donation-link" href="https://remit.ly/pay/allanr1275?utm_source=copy" target="_blank" rel="noopener noreferrer">Support the author with any amount <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <p class="disclaimer">Rates are indicative mid-market estimates and may differ from your bank or remittance provider.</p>
@@ -307,21 +336,24 @@
             <h2 id="education-heading">Money & scam-smart basics</h2>
           </div>
         </div>
-        <div class="education-grid">
+        <div class="education-list">
           <article>
-            <span class="education-number" aria-hidden="true">01</span>
-            <h3>Compare what arrives</h3>
-            <p>Compare the recipient's final PHP amount after exchange rate and all fees—not just the advertised fee or rate.</p>
+            <span class="education-icon" aria-hidden="true">₱</span>
+            <div><h3>Compare what arrives</h3>
+              <p>Compare the recipient's final PHP amount after exchange rate and all fees—not just the advertised fee or rate.</p>
+            </div>
           </article>
           <article>
-            <span class="education-number" aria-hidden="true">02</span>
-            <h3>Plan for your priorities</h3>
-            <p>Set aside essentials, family support, savings, and an emergency buffer. A budget is a guide; adjust it when life changes.</p>
+            <span class="education-icon" aria-hidden="true">⌂</span>
+            <div><h3>Plan for your priorities</h3>
+              <p>Set aside essentials, family support, savings, and an emergency buffer. A budget is a guide; adjust it when life changes.</p>
+            </div>
           </article>
           <article>
-            <span class="education-number" aria-hidden="true">03</span>
-            <h3>Verify the sender</h3>
-            <p>Unexpected urgency, secrecy, guaranteed returns, or requests for OTPs and upfront fees are reasons to stop and verify independently.</p>
+            <span class="education-icon" aria-hidden="true">✓</span>
+            <div><h3>Verify the sender</h3>
+              <p>Unexpected urgency, secrecy, guaranteed returns, or requests for OTPs and upfront fees are reasons to stop and verify independently.</p>
+            </div>
           </article>
         </div>
         <p class="education-disclaimer">For general education only—not financial, legal, or investment advice. Use official regulators and licensed providers in your country.</p>

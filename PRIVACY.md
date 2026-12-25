@@ -28,7 +28,7 @@ To display current indicative rates, the extension requests public exchange-rate
 
 ## Links to other services
 
-The dashboard links to third-party host-country labor agencies and Philippine government and OFW service websites. It also includes a Wise referral link, a Remitly link intended for business transfers only, and an optional direct-support link. When you choose one, the destination provider receives the usual connection information and its own privacy terms apply. Referral or campaign parameters may identify the referral source. The author may earn a commission or referral reward where offered; any eligible reward helps fund extension development and does not change the extension's estimates. The extension does not receive transfer amounts or payment details.
+The dashboard links to third-party host-country labor agencies and Philippine government and OFW service websites. It also includes a Wise referral link and a Remitly link intended for business transfers only. When you choose one, the destination provider receives the usual connection information and its own privacy terms apply. Referral or campaign parameters may identify the referral source. The author may earn a commission or referral reward where offered; any eligible reward helps fund extension development and does not change the extension's estimates. The extension does not receive transfer amounts or payment details.
 
 ## Data sharing, retention, and deletion
 
@@ -40,4 +40,4 @@ This policy will be updated if the extension's data practices change. The date a
 
 ## Contact
 
-Before publication, replace this line with a monitored support email: **[Add publisher contact email]**.
+For privacy questions, contact the developer through the [project's GitHub issue tracker](https://github.com/iamaer4fa/ofw_browser/issues). Please do not include personal or sensitive information in a public issue.

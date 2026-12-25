@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A practical browser dashboard for overseas Filipino workers, with destination support, money tools, and on-demand safety checks."
+    />
+    <meta name="theme-color" content="#14212d" />
+    <title>OFW Home — A little closer to home</title>
+    <link rel="icon" href="assets/site-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="OFW Home, home">
+          <img src="assets/site-icon.svg" alt="" width="44" height="44" />
+          <span class="brand-copy">
+            <strong>OFW Home</strong>
+            <span>A little closer to home</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#features">What’s inside</a>
+          <a href="#privacy">Privacy</a>
+          <a class="nav-action" href="#try-it">Try the extension</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Made with OFWs in mind</p>
+            <h1 id="hero-title">A little closer to home.</h1>
+            <p class="hero-summary">
+              Practical support for life abroad, gathered in one calm, useful
+              place—wherever work takes you.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#features">
+                Explore the dashboard
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="button button-outline" href="https://github.com/iamaer4fa/ofw_browser">
+                View source on GitHub
+              </a>
+            </div>
+            <p class="hero-note">
+              Free to use. No online account required.
+            </p>
+          </div>
+
+          <figure class="preview">
+            <div class="preview-heading">
+              <span>OFW Home · dashboard preview</span>
+              <span class="preview-label"><span aria-hidden="true"></span> Preview</span>
+            </div>
+            <img
+              src="assets/dashboard-preview.png"
+              alt="OFW Home dashboard showing destination time, exchange rates, and support links"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            />
+            <figcaption>
+              A sample view of the extension. Rates and destination details can change.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="hero-ribbon" aria-label="Dashboard highlights">
+          <span>Destination support</span>
+          <span>Money tools</span>
+          <span>On-device safety checks</span>
+          <span>Local budgeting</span>
+        </div>
+      </section>
+
+      <section class="features section-wrap" id="features" aria-labelledby="features-title">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Useful tools, thoughtfully together</p>
+          <h2 id="features-title">The essentials for your life abroad.</h2>
+          <p>
+            A browser dashboard for checking in with home, planning money, and
+            finding practical support.
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature-row">
+            <span class="feature-mark" aria-hidden="true">⌖</span>
+            <div>
+              <h3>Know your work destination</h3>
+              <p>
+                See Manila and local time, then find labor information for a
+                supported destination alongside Philippine Embassy, DMW, and
+                OWWA links.
+              </p>
+            </div>
+            <span class="feature-aside">Country-aware resources</span>
+          </article>
+          <article class="feature-row">
+            <span class="feature-mark" aria-hidden="true">₱</span>
+            <div>
+              <h3>Make money decisions with context</h3>
+              <p>
+                Check indicative exchange rates, estimate a conversion to pesos,
+                compare the final amount providers quote, and track a local
+                monthly budget.
+              </p>
+            </div>
+            <span class="feature-aside">Rates are estimates</span>
+          </article>
+          <article class="feature-row">
+            <span class="feature-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3>Take a second look at suspicious pages</h3>
+              <p>
+                Request an on-device check for common scam signals and possible
+                language mismatches before deciding what to do next.
+              </p>
+            </div>
+            <span class="feature-aside">Not antivirus</span>
+          </article>
+          <article class="feature-row">
+            <span class="feature-mark" aria-hidden="true">♡</span>
+            <div>
+              <h3>Keep everyday choices yours</h3>
+              <p>
+                Choose a light or dark theme, adjust text size, and use section
+                shortcuts to get where you need to go.
+              </p>
+            </div>
+            <span class="feature-aside">Designed for clarity</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-inner">
+          <div>
+            <p class="eyebrow">Private by design</p>
+            <h2 id="privacy-title">Your personal tools stay personal.</h2>
+          </div>
+          <div class="privacy-copy">
+            <p>
+              The extension has no online account or analytics. Preferences and
+              destination choices stay in your browser profile. Optional budget
+              entries are encrypted locally with your passphrase.
+            </p>
+            <p>
+              Page checks run only when you request them and are processed on
+              your device. Exchange-rate updates contact
+              <code>open.er-api.com</code>; searches go to Google. External
+              providers have their own privacy practices.
+            </p>
+            <a
+              class="text-link text-link-light"
+              href="https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md"
+            >
+              Read the privacy policy <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="try-section section-wrap" id="try-it" aria-labelledby="try-title">
+        <div class="try-heading">
+          <p class="eyebrow eyebrow-dark">Try it on desktop</p>
+          <h2 id="try-title">Take a look around.</h2>
+          <p>
+            The source is public on GitHub. You can load it as an unpacked
+            extension for local testing.
+          </p>
+          <a
+            class="button button-dark"
+            href="https://github.com/iamaer4fa/ofw_browser/archive/refs/heads/main.zip"
+          >
+            Download source ZIP <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="install-notes">
+          <details>
+            <summary>Chrome or Edge on desktop</summary>
+            <p>
+              Download and extract the ZIP. Open <code>chrome://extensions</code>
+              or <code>edge://extensions</code>, enable Developer mode, and
+              choose <strong>Load unpacked</strong> to select the extracted
+              extension folder.
+            </p>
+          </details>
+          <details>
+            <summary>Firefox on desktop</summary>
+            <p>
+              For temporary testing, open
+              <code>about:debugging#/runtime/this-firefox</code> and load the
+              extension’s <code>manifest.json</code>. Public releases require a
+              Mozilla-signed add-on.
+            </p>
+          </details>
+          <p class="mobile-note">
+            <strong>Mobile note:</strong> Firefox for Android can run a signed
+            add-on, but the dashboard must be opened from its extension popup;
+            Firefox Android does not support automatic new-tab replacement.
+            Chrome for Android does not run this extension. Edge mobile has not
+            been tested with this package.
+          </p>
+        </div>
+      </section>
+
+      <section class="referral-note" aria-label="Referral disclosure">
+        <p>
+          Some transfer links inside the extension are referrals and may earn
+          the author a commission or reward at no extra cost to you. The
+          Remitly referral is for businesses, not individual transfers.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand brand-footer" href="#top">
+          <img src="assets/site-icon.svg" alt="" width="36" height="36" />
+          <span class="brand-copy">
+            <strong>OFW Home</strong>
+            <span>Tools and support for life abroad</span>
+          </span>
+        </a>
+        <div class="footer-links">
+          <a href="https://github.com/iamaer4fa/ofw_browser">GitHub repository</a>
+          <a href="https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md">
+            Privacy policy
+          </a>
+        </div>
+        <p class="copyright">A community-minded project for overseas Filipino workers.</p>
+      </div>
+    </footer>
+  </body>
+</html>

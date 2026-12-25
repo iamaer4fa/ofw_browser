@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OFW Browser — Home Dashboard",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "An OFW dashboard with destination services, money tools, and local scam and language checks.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
