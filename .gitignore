@@ -1,0 +1,7 @@
+# Local browser preview captures
+.ofw-preview.png
+.ofw-extension-preview.png
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

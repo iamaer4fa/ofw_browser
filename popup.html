@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>OFW Browser page check</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup-header">
+      <span class="popup-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>OFW Browser</h1>
+        <p>Quick page safety check</p>
+      </div>
+    </header>
+    <p class="privacy-note">Nothing is sent or saved. Page text, declared language, and links are checked locally only after you click below.</p>
+    <button id="scan-page" class="scan-button" type="button">Scan this page</button>
+    <p id="page-status" class="page-status" aria-live="polite">This checks visible page text, its declared language, and up to 40 links for common red flags.</p>
+    <div id="page-results" class="page-results" aria-live="polite" aria-atomic="true"></div>
+    <p class="disclaimer">Language checks are approximate; a mismatch is a caution, not proof of fraud. This is not antivirus or a guarantee. No warning does not mean a page is safe.</p>
+    <a class="dashboard-link" href="newtab.html" target="_blank" rel="noopener noreferrer">Open OFW Home dashboard · theme &amp; text size <span aria-hidden="true">↗</span></a>
+  </main>
+  <script src="scam-check.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

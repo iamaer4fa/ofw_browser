@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>OFW Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand" aria-label="OFW Home dashboard">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <span class="brand-name">OFW <strong>Home</strong></span>
+          <span class="brand-tagline">Your little corner of home</span>
+        </span>
+      </div>
+      <search class="search-wrap">
+        <form id="search-form" class="search-bar">
+          <label class="visually-hidden" for="search-input">Search the web or enter a website address</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search the web or enter a URL..."
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+      </search>
+      <div class="display-controls" role="group" aria-label="Display preferences">
+        <label for="theme-select">
+          Theme
+          <select id="theme-select">
+            <option value="system">Use device setting</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label for="font-size-select">
+          Text size
+          <select id="font-size-select">
+            <option value="default">Default</option>
+            <option value="large">Large</option>
+            <option value="extra-large">Extra large</option>
+          </select>
+        </label>
+        <span id="display-status" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-banner" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">A little closer to home</p>
+          <h1 id="welcome-title">Kumusta, kabayan?</h1>
+          <p class="welcome-copy">Stay connected to home with trusted local services, money tools, and practical safety checks.</p>
+        </div>
+        <span class="sun-mark" aria-hidden="true">☀</span>
+      </section>
+
+      <nav class="feature-nav" aria-label="Jump to a dashboard feature">
+        <div class="feature-nav-heading">
+          <p class="feature-nav-title">Quick access</p>
+          <span class="feature-nav-hint feature-nav-hint--wide">Jump to a section</span>
+          <span class="feature-nav-hint feature-nav-hint--narrow">Scroll or swipe for all six</span>
+        </div>
+        <ul class="feature-nav-list">
+          <li>
+            <a class="feature-nav-link feature-nav-link--rates" href="#exchange-rates">
+              <span class="feature-nav-icon" aria-hidden="true">₱</span>
+              <span class="feature-nav-label">Exchange Rates</span>
+            </a>
+          </li>
+          <li>
+            <a class="feature-nav-link feature-nav-link--transfer" href="#money-transfer">
+              <span class="feature-nav-icon" aria-hidden="true">⇄</span>
+              <span class="feature-nav-label">Money Transfer</span>
+            </a>
+          </li>
+          <li>
+            <a class="feature-nav-link feature-nav-link--security" href="#security-checks">
+              <span class="feature-nav-icon" aria-hidden="true">✓</span>
+              <span class="feature-nav-label">Security Checks</span>
+            </a>
+          </li>
+          <li>
+            <a class="feature-nav-link feature-nav-link--budget" href="#budget-tracker">
+              <span class="feature-nav-icon" aria-hidden="true">▤</span>
+              <span class="feature-nav-label">Budget Tracker</span>
+            </a>
+          </li>
+          <li>
+            <a class="feature-nav-link feature-nav-link--support" href="#ofw-support">
+              <span class="feature-nav-icon" aria-hidden="true">♥</span>
+              <span class="feature-nav-label">OFW Support</span>
+            </a>
+          </li>
+          <li>
+            <a class="feature-nav-link feature-nav-link--government" href="#government-services">
+              <span class="feature-nav-icon" aria-hidden="true">▣</span>
+              <span class="feature-nav-label">Government Official Services</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="section-card" aria-labelledby="clocks-heading">
+        <div class="section-heading clock-heading">
+          <div>
+            <p class="eyebrow">Across the miles</p>
+            <h2 id="clocks-heading">Your time zones</h2>
+          </div>
+          <label class="timezone-control" for="timezone-select">
+            <span>My work destination</span>
+            <select id="timezone-select" aria-describedby="timezone-status"></select>
+          </label>
+        </div>
+        <p id="timezone-status" class="timezone-status" aria-live="polite">Best-effort country guess from your device time zone. It can be wrong; change it anytime.</p>
+        <div class="clock-grid">
+          <article class="clock-card home-clock">
+            <div class="clock-label"><span class="flag-dot" aria-hidden="true"></span> Philippines <span class="clock-city">Manila</span></div>
+            <time id="ph-time" class="time">--:--</time>
+            <p id="ph-date" class="date">Loading local time...</p>
+            <p id="ph-status" class="status-pill">Checking call time...</p>
+          </article>
+          <article class="clock-card away-clock">
+            <div id="local-tz-label" class="clock-label">Your destination</div>
+            <time id="local-time" class="time">--:--</time>
+            <p id="local-date" class="date">Loading local time...</p>
+            <p id="time-diff" class="status-pill neutral">--</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="exchange-rates" class="section-card" aria-labelledby="rates-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A guide, not a quote</p>
+            <h2 id="rates-heading">Exchange rates <span class="heading-note">to Philippine pesos</span></h2>
+          </div>
+          <div class="fx-meta">
+            <span id="fx-status" aria-live="polite">Loading rates...</span>
+            <button id="fx-refresh" class="btn-small" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="fx-grid" class="fx-grid" aria-label="Indicative currency exchange rates"></div>
+        <div id="money-transfer" class="remit-calculator">
+          <div class="calculator-copy">
+            <span class="calculator-icon" aria-hidden="true">₱</span>
+            <div>
+              <h3>How much are you sending?</h3>
+              <p>Get a quick estimate in pesos. Your amount stays on this device.</p>
+            </div>
+          </div>
+          <div class="calculator-controls">
+            <label class="visually-hidden" for="remit-amount">Amount to convert</label>
+            <input id="remit-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount" />
+            <label class="visually-hidden" for="remit-currency">Currency to convert from</label>
+            <select id="remit-currency"></select>
+          </div>
+          <output id="remit-result" class="remit-result" aria-live="polite" for="remit-amount remit-currency">Enter an amount to see an estimate</output>
+        </div>
+        <div class="quote-comparison">
+          <div>
+            <h3>Compare provider quotes</h3>
+            <p>Enter the pesos each service says your recipient will get. The higher amount is the better quote for this transfer.</p>
+          </div>
+          <label>Quote A · PHP received
+            <input id="quote-a" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 6,400" />
+          </label>
+          <label>Quote B · PHP received
+            <input id="quote-b" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 6,350" />
+          </label>
+          <output id="quote-result" aria-live="polite">Compare the final PHP amount after fees.</output>
+        </div>
+        <div class="affiliate-panel">
+          <div>
+            <h3>Compare transfer services</h3>
+            <p>Check the final amount, fees, delivery time, and availability before sending. Links open the provider's site.</p>
+            <p class="commission-note">Some links are referrals. If you use one, I may earn a commission or reward where offered, at no extra cost to you. It helps fund this free extension.</p>
+          </div>
+          <div class="affiliate-links">
+            <a class="affiliate-link" href="https://wise.com/invite/ahpc/echaviar" target="_blank" rel="sponsored noopener noreferrer">Wise · personal transfers <span aria-hidden="true">↗</span></a>
+            <a class="affiliate-link" href="https://remitly.com/us/en/business?utm_source=receiver_app&amp;utm_medium=referral&amp;utm_campaign=refer_a_business&amp;rr=92ff7ca5" target="_blank" rel="sponsored noopener noreferrer">Remitly · business transfers only <span aria-hidden="true">↗</span></a>
+            <a class="affiliate-link donation-link" href="https://remit.ly/pay/allanr1275?utm_source=copy" target="_blank" rel="noopener noreferrer">Support the author with any amount <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="disclaimer">Rates are indicative mid-market estimates and may differ from your bank or remittance provider.</p>
+      </section>
+
+      <section id="security-checks" class="section-card safety-card" aria-labelledby="safety-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pause before you pay</p>
+            <h2 id="safety-heading">Scam & spam check</h2>
+          </div>
+          <span class="verified-note">Checks stay on this device</span>
+        </div>
+        <p class="safety-intro">Paste a suspicious message, job offer, email, or link for a quick red-flag check. To check a page, click the OFW Browser toolbar icon and choose “Scan this page.” Language checks compare English, Filipino languages, and your selected work-country language; an unexpected language is a caution, not proof of fraud. A URL alone cannot reveal a page's language.</p>
+        <form id="scam-check-form" class="scam-check-form">
+          <label for="scam-input">Message or link to check</label>
+          <textarea id="scam-input" rows="4" maxlength="10000" placeholder="Paste the text or URL here. Don't include passwords, one-time codes, or account numbers." required></textarea>
+          <div class="scam-check-actions">
+            <button class="primary-button" type="submit">Check for red flags</button>
+            <span id="scam-status" class="scam-status" aria-live="polite">Nothing is uploaded or saved.</span>
+          </div>
+        </form>
+        <div id="scam-results" class="scam-results" aria-live="polite" aria-atomic="true"></div>
+        <div class="safety-reminders">
+          <h3>Good habits that help protect you</h3>
+          <ul>
+            <li>Never share an OTP, password, or banking PIN—even with someone claiming to be an official.</li>
+            <li>Verify job offers, recruiters, fees, and contract details through DMW or your Philippine Embassy using contact details you find yourself.</li>
+            <li>Don't pay unexpected “release,” visa, or processing fees through gift cards, crypto, or a personal account.</li>
+          </ul>
+        </div>
+        <p class="safety-disclaimer">This is a local red-flag helper, not antivirus or a live threat-intelligence service. It cannot verify identities, links, or every scam; no warning does not mean something is safe. If in doubt, don't click, pay, or reply—contact your bank, local authorities, DMW, or the nearest Philippine Embassy through an independently verified channel.</p>
+      </section>
+
+      <section id="budget-tracker" class="section-card" aria-labelledby="budget-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Small steps, steady progress</p>
+            <h2 id="budget-heading">Monthly budget tracker</h2>
+          </div>
+          <span class="verified-note">Optional local profiles</span>
+        </div>
+        <p class="budget-intro">Create an optional local profile to encrypt and use the budget tracker. Any budget saved by an older version remains unencrypted until you create a profile and migrate it. Other dashboard features remain available without one; there is no email, cloud account, or password recovery.</p>
+        <div id="budget-profile-access" class="budget-profile-access">
+          <h3 id="budget-profile-title">Unlock your local budget</h3>
+          <p class="budget-profile-help">Profiles stay in this browser profile and do not sync to other devices. Your passphrase is used only to unlock encryption; the extension never stores or sends it. If you forget it, the budget cannot be recovered. This is not tied to a verified identity or hardware key: someone with a copy of the encrypted data and your passphrase could unlock it elsewhere.</p>
+          <form id="budget-profile-form" method="post" aria-labelledby="budget-profile-title">
+            <label for="budget-profile-username">Local username or nickname
+              <input id="budget-profile-username" name="username" type="text" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            </label>
+            <p class="budget-profile-help">Use a nickname, not your real name or email. This label is stored locally to identify the profile.</p>
+            <label for="budget-profile-passphrase">Passphrase</label>
+            <span class="budget-password-field">
+              <input id="budget-profile-passphrase" name="password" type="password" maxlength="256" autocomplete="current-password" required />
+              <button id="budget-password-toggle" class="secondary-button" type="button" aria-controls="budget-profile-passphrase" aria-pressed="false">Show</button>
+            </span>
+            <p id="budget-passphrase-hint" class="budget-profile-help" hidden>Use at least 12 characters. A longer, unique passphrase is safer; a password manager can help you keep it.</p>
+            <div class="budget-profile-actions">
+              <button id="budget-login-button" class="primary-button" type="submit">Unlock budget</button>
+              <button id="budget-create-button" class="primary-button" type="submit" hidden>Create profile</button>
+              <button id="budget-register-button" class="secondary-button" type="button">Create a local profile</button>
+              <button id="budget-cancel-registration" class="secondary-button" type="button" hidden>Back to sign in</button>
+            </div>
+            <p id="budget-profile-access-status" class="budget-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="budget-content" hidden>
+          <div class="budget-profile-controls">
+            <span id="budget-active-profile"></span>
+            <div class="budget-profile-actions">
+              <button id="budget-lock" class="secondary-button" type="button">Lock budget</button>
+              <button id="budget-delete-profile" class="text-button" type="button">Delete local profile</button>
+            </div>
+          </div>
+          <form id="budget-settings-form" class="budget-settings">
+            <label for="budget-limit">Monthly spending target · PHP
+              <input id="budget-limit" type="number" min="0" step="any" inputmode="decimal" placeholder="Set a target" />
+            </label>
+            <button class="secondary-button" type="submit">Save target</button>
+          </form>
+          <div class="budget-summary" aria-live="polite">
+            <div><span>Spent this month</span><strong id="budget-spent">₱0.00</strong></div>
+            <div><span>Remaining</span><strong id="budget-remaining">Set a target</strong></div>
+            <div class="budget-meter" role="progressbar" aria-label="Monthly budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="budget-meter-fill"></span></div>
+          </div>
+          <form id="expense-form" class="expense-form">
+            <label for="expense-category">Category
+              <select id="expense-category">
+                <option>Family support</option>
+                <option>Housing</option>
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Bills</option>
+                <option>Savings</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label for="expense-amount">Amount · PHP
+              <input id="expense-amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Amount" required />
+            </label>
+            <label for="expense-note">Note <span class="optional-label">(optional)</span>
+              <input id="expense-note" type="text" maxlength="60" placeholder="e.g. groceries" />
+            </label>
+            <button class="primary-button" type="submit">Add expense</button>
+          </form>
+          <div class="expense-heading">
+            <h3>This month's expenses</h3>
+            <button id="clear-expenses" class="text-button" type="button">Clear this month</button>
+          </div>
+          <ul id="expense-list" class="expense-list"></ul>
+          <p id="budget-status" class="budget-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section-card education-card" aria-labelledby="education-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Know before you send</p>
+            <h2 id="education-heading">Money & scam-smart basics</h2>
+          </div>
+        </div>
+        <div class="education-grid">
+          <article>
+            <span class="education-number" aria-hidden="true">01</span>
+            <h3>Compare what arrives</h3>
+            <p>Compare the recipient's final PHP amount after exchange rate and all fees—not just the advertised fee or rate.</p>
+          </article>
+          <article>
+            <span class="education-number" aria-hidden="true">02</span>
+            <h3>Plan for your priorities</h3>
+            <p>Set aside essentials, family support, savings, and an emergency buffer. A budget is a guide; adjust it when life changes.</p>
+          </article>
+          <article>
+            <span class="education-number" aria-hidden="true">03</span>
+            <h3>Verify the sender</h3>
+            <p>Unexpected urgency, secrecy, guaranteed returns, or requests for OTPs and upfront fees are reasons to stop and verify independently.</p>
+          </article>
+        </div>
+        <p class="education-disclaimer">For general education only—not financial, legal, or investment advice. Use official regulators and licensed providers in your country.</p>
+      </section>
+
+      <section id="ofw-support" class="section-card destination-services" aria-labelledby="destination-services-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Support where you work</p>
+            <h2 id="destination-services-title">Services for your destination</h2>
+          </div>
+          <span class="verified-note">Official information</span>
+        </div>
+        <p id="destination-services-note" class="destination-services-note">Choose your work destination to see local labor information and Philippine support.</p>
+        <nav id="destination-services-grid" class="destination-services-grid" aria-label="Services for your work destination"></nav>
+      </section>
+
+      <section id="government-services" class="section-card" aria-labelledby="hub-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Official services</p>
+            <h2 id="hub-heading">Your PH essentials</h2>
+          </div>
+          <span class="verified-note"><span aria-hidden="true">✓</span> Government & OFW links</span>
+        </div>
+        <nav class="hub-grid" aria-label="Philippine government and OFW services">
+          <a class="hub-link" href="https://onlineservices.dmw.gov.ph/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">✈</span>
+            <span class="hub-title">DMW Online</span>
+            <span class="hub-sub">OFW Pass & e-Registration</span>
+          </a>
+          <a class="hub-link" href="https://e.gov.ph/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">▣</span>
+            <span class="hub-title">eGovPH</span>
+            <span class="hub-sub">Government services</span>
+          </a>
+          <a class="hub-link" href="https://owwa.gov.ph/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">♡</span>
+            <span class="hub-title">OWWA</span>
+            <span class="hub-sub">Welfare & member services</span>
+          </a>
+          <a class="hub-link" href="https://www.sss.gov.ph/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">◉</span>
+            <span class="hub-title">SSS</span>
+            <span class="hub-sub">Contributions & loans</span>
+          </a>
+          <a class="hub-link" href="https://www.pagibigfundservices.com/virtualpagibig/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">⌂</span>
+            <span class="hub-title">Virtual Pag-IBIG</span>
+            <span class="hub-sub">MP2 & housing services</span>
+          </a>
+          <a class="hub-link" href="https://memberinquiry.philhealth.gov.ph/" target="_blank" rel="noopener noreferrer">
+            <span class="hub-icon" aria-hidden="true">✚</span>
+            <span class="hub-title">PhilHealth</span>
+            <span class="hub-sub">Member inquiry</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="emergency-bar">
+      <div class="emergency-copy">
+        <span class="emergency-icon" aria-hidden="true">♥</span>
+        <p><strong>Need help, kabayan?</strong><span>DMW / OWWA Hotline: 1348 (Philippines)</span></p>
+      </div>
+      <nav class="emergency-links" aria-label="Emergency and advisory links">
+        <a href="https://dfa.gov.ph/about/directory" target="_blank" rel="noopener noreferrer">Find a PH Embassy <span aria-hidden="true">↗</span></a>
+        <a href="https://www.dmw.gov.ph/" target="_blank" rel="noopener noreferrer">DMW Advisories <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+    <p class="footer-note">Take care of yourself, and stay close to home. <span aria-hidden="true">🇵🇭</span></p>
+  </div>
+
+  <script src="scam-check.js"></script>
+  <script src="budget-crypto.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
