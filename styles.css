@@ -47,7 +47,7 @@ body {
   min-width: 0;
   min-height: 100vh;
   margin: 0;
-  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 4.5rem;
   background: var(--bg);
   color: var(--text);
   font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -81,11 +81,61 @@ summary:focus-visible {
 }
 
 .container {
+  position: relative;
   display: flex;
   width: min(100%, 1200px);
   flex-direction: column;
   gap: 1.2rem;
   margin-inline: auto;
+}
+
+.scroll-sentinel {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.back-to-top {
+  position: fixed;
+  inset-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 6px;
+  background: var(--gold);
+  color: light-dark(#ffffff, #1f2937);
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px light-dark(rgb(15 23 42 / 18%), rgb(0 0 0 / 35%));
+  cursor: pointer;
+}
+
+.back-to-top svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.back-to-top:hover {
+  background: var(--gold-soft);
+}
+
+.back-to-top:active {
+  transform: translateY(1px);
 }
 
 .visually-hidden {
@@ -791,6 +841,15 @@ summary:focus-visible {
   gap: 0.45rem;
 }
 
+.calculator-controls label {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
 .calculator-controls input {
   width: 100%;
   min-width: 0;
@@ -985,20 +1044,16 @@ summary:focus-visible {
 }
 
 .quote-comparison,
-.affiliate-panel {
-  display: grid;
-  grid-template-columns: minmax(220px, 1.2fr) repeat(2, minmax(140px, 0.8fr)) minmax(190px, 1fr);
-  align-items: center;
-  gap: 0.8rem;
+.provider-directory {
   margin-top: 0.85rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface-raised);
-  padding: 0.9rem 1rem;
+  padding: 1rem;
 }
 
 .quote-comparison h3,
-.affiliate-panel h3,
+.provider-directory h3,
 .safety-reminders h3,
 .expense-heading h3,
 .education-list h3 {
@@ -1006,11 +1061,262 @@ summary:focus-visible {
   font-size: 0.86rem;
 }
 
-.quote-comparison p,
-.affiliate-panel p {
+.comparison-heading p,
+.provider-directory-heading p {
   margin: 0.2rem 0 0;
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+.comparison-table-wrap {
+  max-width: 100%;
+  margin-top: 0.8rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  container-type: inline-size;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 1030px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.76rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.comparison-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.comparison-table tbody th {
+  min-width: 90px;
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.comparison-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.comparison-table input,
+.comparison-table select {
+  width: 100%;
+  min-width: 110px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.45rem 0.5rem;
+  font: inherit;
+}
+
+.comparison-table [data-quote-provider] {
+  min-width: 125px;
+}
+
+.comparison-table [data-quote-delivery] {
+  min-width: 140px;
+}
+
+.comparison-table [data-quote-payout] {
+  min-width: 140px;
+}
+
+.comparison-table tr[data-best="true"] {
+  background: light-dark(#fff7ed, #3b2a1c);
+}
+
+.comparison-table tr[data-best="true"] > th {
+  color: var(--gold-soft);
+}
+
+.comparison-table input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.calculator-controls input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+.comparison-actions output {
+  flex: 1 1 280px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.comparison-note {
+  margin: 0.65rem 0 0;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 4px;
+  background: light-dark(#fff7ed, #35291b);
+  color: var(--text);
+  padding: 0.55rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.provider-directory-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  gap: 1rem;
+  align-items: start;
+  padding-bottom: 0.8rem;
+}
+
+.commission-note {
+  color: var(--muted) !important;
+}
+
+.provider-category {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.32fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.provider-category h4 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.provider-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider-list li {
+  display: flex;
+  min-width: 0;
+}
+
+.provider-list a,
+.provider-unlinked {
+  display: inline-flex;
+  min-height: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.provider-list a:hover {
+  border-color: var(--gold);
+  background: light-dark(#fff7ed, #3b2a1c);
+}
+
+.provider-list small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 450;
+}
+
+.provider-list .provider-unlinked {
+  display: grid;
+  align-items: start;
+  max-width: 320px;
+}
+
+.referral-tag {
+  border-radius: 4px;
+  background: light-dark(#fff7ed, #3b2a1c);
+  color: var(--gold-soft);
+  padding: 0.05rem 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.business-referral {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0.4rem 0 0;
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.business-referral a {
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+.remittance-safety {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  border: 1px solid light-dark(#d97706, #fbbf24);
+  border-inline-start-width: 4px;
+  border-radius: 8px;
+  background: light-dark(#fff7ed, #35291b);
+  padding: 0.9rem 1rem;
+}
+
+.remittance-safety-icon {
+  display: grid;
+  width: 1.6rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: light-dark(#ffffff, #1f2937);
+  font-weight: 800;
+}
+
+.remittance-safety h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.remittance-safety p {
+  margin: 0.25rem 0 0;
+  color: var(--text);
+  font-size: 0.8rem;
 }
 
 .quote-comparison label,
@@ -1024,7 +1330,6 @@ summary:focus-visible {
   font-weight: 650;
 }
 
-.quote-comparison input,
 .budget-settings input,
 .expense-form input,
 .expense-form select,
@@ -1038,29 +1343,6 @@ summary:focus-visible {
   padding: 0.58rem 0.68rem;
 }
 
-.quote-comparison output {
-  grid-column: 1 / -1;
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 650;
-}
-
-.affiliate-panel {
-  grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.2fr);
-  border-color: var(--border);
-}
-
-.commission-note {
-  color: var(--muted) !important;
-}
-
-.affiliate-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.affiliate-link,
 .primary-button,
 .secondary-button,
 .text-button,
@@ -1080,7 +1362,6 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-.affiliate-link:hover,
 .secondary-button:hover,
 .text-button:hover,
 .expense-remove:hover {
@@ -1088,14 +1369,12 @@ summary:focus-visible {
   background: var(--surface);
 }
 
-.affiliate-link:first-child,
 .primary-button {
   border-color: transparent;
   background: var(--gold);
   color: light-dark(#ffffff, #1f2937);
 }
 
-.affiliate-link:first-child:hover,
 .primary-button:hover {
   background: var(--gold-soft);
 }
@@ -1193,7 +1472,7 @@ summary:focus-visible {
 }
 
 .scam-check-form textarea::placeholder,
-.quote-comparison input::placeholder,
+.comparison-table input::placeholder,
 .budget-settings input::placeholder,
 .expense-form input::placeholder {
   color: var(--muted);
@@ -1456,7 +1735,7 @@ summary:focus-visible {
 }
 
 .clock-label,
-.quote-comparison label,
+.comparison-table label,
 .budget-settings label,
 .expense-form label,
 .scam-check-form label {
@@ -1466,14 +1745,13 @@ summary:focus-visible {
 .search-bar input::placeholder,
 .calculator-controls input::placeholder,
 .scam-check-form textarea::placeholder,
-.quote-comparison input::placeholder,
+.comparison-table input::placeholder,
 .budget-settings input::placeholder,
 .expense-form input::placeholder {
   color: var(--muted);
 }
 
 .search-bar button,
-.affiliate-link:first-child,
 .primary-button {
   background: var(--gold);
   color: light-dark(#ffffff, #1f2937);
@@ -1509,17 +1787,8 @@ summary:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .quote-comparison {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quote-comparison > div,
-  .quote-comparison output {
-    grid-column: 1 / -1;
-  }
-
   .remit-calculator {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .calculator-copy,
@@ -1554,8 +1823,13 @@ summary:focus-visible {
     width: 100%;
   }
 
-  .affiliate-panel {
+  .provider-directory-heading {
     grid-template-columns: 1fr;
+  }
+
+  .provider-category {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
   }
 
   .remit-result {
@@ -1633,15 +1907,6 @@ summary:focus-visible {
     text-align: start;
   }
 
-  .quote-comparison {
-    grid-template-columns: 1fr;
-  }
-
-  .quote-comparison label,
-  .quote-comparison output {
-    grid-column: auto;
-  }
-
   .budget-summary {
     grid-template-columns: 1fr;
   }
@@ -1657,6 +1922,71 @@ summary:focus-visible {
 
   html {
     scroll-padding-block-start: 12rem;
+  }
+}
+
+@container (max-width: 720px) {
+  .comparison-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .comparison-table thead {
+    display: none;
+  }
+
+  .comparison-table tbody {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.65rem;
+  }
+
+  .comparison-table tbody tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0.45rem 0.65rem;
+  }
+
+  .comparison-table tbody tr[data-best="true"] {
+    border-color: var(--gold);
+  }
+
+  .comparison-table tbody th {
+    display: block;
+    min-width: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0.35rem 0 0.55rem;
+  }
+
+  .comparison-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 0.6fr) minmax(0, 1.4fr);
+    gap: 0.5rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding: 0.45rem 0;
+  }
+
+  .comparison-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .comparison-table tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .comparison-table input,
+  .comparison-table select,
+  .comparison-table [data-quote-provider],
+  .comparison-table [data-quote-delivery],
+  .comparison-table [data-quote-payout] {
+    min-width: 0;
   }
 }
 

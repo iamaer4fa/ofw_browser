@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25
 
-OFW Browser — Home Dashboard provides Manila and destination clocks, indicative exchange rates, a remittance estimate, local budget tracking, on-demand scam and language-mismatch checks, display preferences, and links to local labor and Philippine OFW services.
+OFW Browser — Home Dashboard provides Manila and destination clocks, indicative exchange rates, a remittance estimate and user-entered quote comparison, local budget tracking, on-demand scam and language-mismatch checks, display preferences, and links to local labor and Philippine OFW services.
 
 ## Information and local storage
 
@@ -18,7 +18,7 @@ The browser's time zone is used on-device for a best-effort work-country guess; 
 
 Pasted message text is checked locally and is not stored. When the user opens the toolbar menu and explicitly selects “Scan this page,” the extension reads visible page text, the page's declared language, and up to 40 links from that page to run local red-flag and approximate language-mismatch checks. Page text, language metadata, and links are not saved or transmitted. The language check uses local heuristics; a mismatch is only a caution, not evidence of fraud. A pasted URL alone does not reveal the page's language. Restricted browser pages cannot be scanned.
 
-The remittance amount and provider quote amounts are used only in the open dashboard to calculate estimates and comparisons. They are not stored or included in network requests.
+The remittance amount and manually entered provider quote details (exchange rate, fee, recipient PHP amount, delivery estimate, and payout method) are used only in the open dashboard to calculate an indicative conversion and compare the entries. They are not saved or included in network requests. Comparison results are based only on what the user enters; they are not live provider prices or recommendations.
 
 When you submit a non-URL in the dashboard search field, your search query is sent to Google through a normal browser navigation so Google can return results. The extension does not save the query; Google's own privacy terms apply. Opening a URL or one of the dashboard's external service links also sends a normal browser request to that destination.
 
@@ -28,7 +28,7 @@ To display current indicative rates, the extension requests public exchange-rate
 
 ## Links to other services
 
-The dashboard links to third-party host-country labor agencies and Philippine government and OFW service websites. It also includes a Wise referral link and a Remitly link intended for business transfers only. When you choose one, the destination provider receives the usual connection information and its own privacy terms apply. Referral or campaign parameters may identify the referral source. The author may earn a commission or referral reward where offered; any eligible reward helps fund extension development and does not change the extension's estimates. The extension does not receive transfer amounts or payment details.
+The dashboard links to third-party remittance providers, host-country labor agencies, and Philippine government and OFW service websites. Some routes through Coins.ph may involve cryptocurrency conversion; review the provider's terms and route details before proceeding. The dashboard also includes a Wise referral link and a Remitly referral link intended for business transfers only. When you choose an external link, the destination provider receives the usual connection information and its own privacy terms apply. Referral or campaign parameters may identify the referral source. The author may earn a commission or referral reward where offered; any eligible reward helps fund extension development and does not change the extension's estimates. The extension does not receive transfer amounts or payment details.
 
 ## Data sharing, retention, and deletion
 

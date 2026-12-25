@@ -9,6 +9,7 @@
 </head>
 <body>
   <div class="container">
+    <span id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></span>
     <div class="sticky-shell">
       <header class="header">
         <div class="brand" aria-label="OFW Home dashboard">
@@ -181,42 +182,120 @@
           <div class="calculator-copy">
             <span class="calculator-icon" aria-hidden="true">₱</span>
             <div>
-              <h3>How much are you sending?</h3>
-              <p>Get a quick estimate in pesos. Your amount stays on this device.</p>
+              <h3>Estimate and compare a transfer</h3>
+              <p>Enter the same send amount for each provider quote. The conversion estimate is indicative and before provider fees; your amount stays on this device.</p>
             </div>
           </div>
           <div class="calculator-controls">
-            <label class="visually-hidden" for="remit-amount">Amount to convert</label>
-            <input id="remit-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount" />
-            <label class="visually-hidden" for="remit-currency">Currency to convert from</label>
-            <select id="remit-currency"></select>
+            <label for="remit-amount">Send amount (use the same amount for each quote)
+              <input id="remit-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 500" />
+            </label>
+            <label for="remit-currency">Sending currency
+              <select id="remit-currency"></select>
+            </label>
           </div>
-          <output id="remit-result" class="remit-result" aria-live="polite" for="remit-amount remit-currency">Enter an amount to see an estimate</output>
+          <output id="remit-result" class="remit-result" aria-live="polite" for="remit-amount remit-currency">Enter an amount to see an indicative estimate</output>
         </div>
-        <div class="quote-comparison">
-          <div>
-            <h3>Compare provider quotes</h3>
-            <p>Enter the pesos each service says your recipient will get. The higher amount is the better quote for this transfer.</p>
+        <form id="quote-comparison" class="quote-comparison" aria-labelledby="quote-comparison-heading" novalidate>
+          <div class="comparison-heading">
+            <h3 id="quote-comparison-heading">Compare remittance quotes</h3>
+            <p>For the same send amount, copy each provider's quote. The final PHP amount already reflects that provider's rate and fees; compare the other details before choosing.</p>
           </div>
-          <label>Quote A · PHP received
-            <input id="quote-a" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 6,400" />
-          </label>
-          <label>Quote B · PHP received
-            <input id="quote-b" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 6,350" />
-          </label>
-          <output id="quote-result" aria-live="polite">Compare the final PHP amount after fees.</output>
-        </div>
-        <div class="affiliate-panel">
-          <div>
-            <h3>Compare transfer services</h3>
-            <p>Check the final amount, fees, delivery time, and availability before sending. Links open the provider's site.</p>
+          <div class="comparison-table-wrap" role="region" aria-label="Remittance quote comparison fields" tabindex="0">
+            <table class="comparison-table">
+              <caption class="visually-hidden">Enter up to three provider quotes for the same sending amount.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Offer</th>
+                  <th scope="col">Provider name</th>
+                  <th scope="col">Rate (PHP per 1 <span class="quote-currency-code">currency unit</span>)</th>
+                  <th scope="col">Fee (as quoted)</th>
+                  <th scope="col">Recipient gets (PHP)</th>
+                  <th scope="col">Delivery estimate</th>
+                  <th scope="col">Payout method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-quote-row>
+                  <th scope="row">Offer 1</th>
+                  <td data-label="Provider"><label class="visually-hidden" for="quote-provider-1">Offer 1 provider name</label><input id="quote-provider-1" data-quote-provider type="text" maxlength="40" placeholder="e.g. Provider name" /></td>
+                  <td data-label="Rate"><label class="visually-hidden" for="quote-rate-1">Offer 1 exchange rate, PHP per one sending currency unit</label><input id="quote-rate-1" data-quote-rate type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 57.2" /></td>
+                  <td data-label="Fee"><label class="visually-hidden" for="quote-fee-1">Offer 1 transfer fee, as shown by provider</label><input id="quote-fee-1" data-quote-fee type="text" maxlength="40" placeholder="e.g. USD 3.99" /></td>
+                  <td data-label="Recipient gets (PHP)"><label class="visually-hidden" for="quote-received-1">Offer 1 final PHP amount recipient gets</label><input id="quote-received-1" data-quote-received type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28400" /></td>
+                  <td data-label="Delivery estimate"><label class="visually-hidden" for="quote-delivery-1">Offer 1 estimated delivery time</label><input id="quote-delivery-1" data-quote-delivery type="text" maxlength="60" placeholder="e.g. within minutes" /></td>
+                  <td data-label="Payout method"><label class="visually-hidden" for="quote-payout-1">Offer 1 payout method</label><select id="quote-payout-1" data-quote-payout><option value="">Not provided</option><option>Bank deposit</option><option>Cash pickup</option><option>Mobile wallet</option><option>Other</option></select></td>
+                </tr>
+                <tr data-quote-row>
+                  <th scope="row">Offer 2</th>
+                  <td data-label="Provider"><label class="visually-hidden" for="quote-provider-2">Offer 2 provider name</label><input id="quote-provider-2" data-quote-provider type="text" maxlength="40" placeholder="e.g. Provider name" /></td>
+                  <td data-label="Rate"><label class="visually-hidden" for="quote-rate-2">Offer 2 exchange rate, PHP per one sending currency unit</label><input id="quote-rate-2" data-quote-rate type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 57.2" /></td>
+                  <td data-label="Fee"><label class="visually-hidden" for="quote-fee-2">Offer 2 transfer fee, as shown by provider</label><input id="quote-fee-2" data-quote-fee type="text" maxlength="40" placeholder="e.g. USD 3.99" /></td>
+                  <td data-label="Recipient gets (PHP)"><label class="visually-hidden" for="quote-received-2">Offer 2 final PHP amount recipient gets</label><input id="quote-received-2" data-quote-received type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28400" /></td>
+                  <td data-label="Delivery estimate"><label class="visually-hidden" for="quote-delivery-2">Offer 2 estimated delivery time</label><input id="quote-delivery-2" data-quote-delivery type="text" maxlength="60" placeholder="e.g. same day" /></td>
+                  <td data-label="Payout method"><label class="visually-hidden" for="quote-payout-2">Offer 2 payout method</label><select id="quote-payout-2" data-quote-payout><option value="">Not provided</option><option>Bank deposit</option><option>Cash pickup</option><option>Mobile wallet</option><option>Other</option></select></td>
+                </tr>
+                <tr data-quote-row>
+                  <th scope="row">Offer 3</th>
+                  <td data-label="Provider"><label class="visually-hidden" for="quote-provider-3">Offer 3 provider name</label><input id="quote-provider-3" data-quote-provider type="text" maxlength="40" placeholder="e.g. Provider name" /></td>
+                  <td data-label="Rate"><label class="visually-hidden" for="quote-rate-3">Offer 3 exchange rate, PHP per one sending currency unit</label><input id="quote-rate-3" data-quote-rate type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 57.2" /></td>
+                  <td data-label="Fee"><label class="visually-hidden" for="quote-fee-3">Offer 3 transfer fee, as shown by provider</label><input id="quote-fee-3" data-quote-fee type="text" maxlength="40" placeholder="e.g. USD 3.99" /></td>
+                  <td data-label="Recipient gets (PHP)"><label class="visually-hidden" for="quote-received-3">Offer 3 final PHP amount recipient gets</label><input id="quote-received-3" data-quote-received type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28400" /></td>
+                  <td data-label="Delivery estimate"><label class="visually-hidden" for="quote-delivery-3">Offer 3 estimated delivery time</label><input id="quote-delivery-3" data-quote-delivery type="text" maxlength="60" placeholder="e.g. 1 business day" /></td>
+                  <td data-label="Payout method"><label class="visually-hidden" for="quote-payout-3">Offer 3 payout method</label><select id="quote-payout-3" data-quote-payout><option value="">Not provided</option><option>Bank deposit</option><option>Cash pickup</option><option>Mobile wallet</option><option>Other</option></select></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="comparison-actions">
+            <button class="primary-button" type="submit">Compare quotes</button>
+            <output id="quote-result" aria-live="polite">Enter at least two final PHP quotes for the same send amount.</output>
+          </div>
+          <p class="comparison-note"><strong>Verify before sending:</strong> this is a user-entered comparison, not live pricing. Confirm rates, fees, delivery estimates, payout availability, recipient details, and provider legitimacy directly with the provider, and do your own due diligence. Fees may be shown in different currencies; missing details are not estimated.</p>
+        </form>
+        <div class="provider-directory" aria-labelledby="provider-directory-heading">
+          <div class="provider-directory-heading">
+            <div>
+              <h3 id="provider-directory-heading">Transfer services</h3>
+              <p>Availability, fees, delivery, payout methods, and eligibility vary by sending country. Check the official provider site for your route.</p>
+            </div>
             <p class="commission-note">Some links are referrals. If you use one, I may earn a commission or reward where offered, at no extra cost to you. It helps fund this free extension.</p>
           </div>
-          <div class="affiliate-links">
-            <a class="affiliate-link" href="https://wise.com/invite/ahpc/echaviar" target="_blank" rel="sponsored noopener noreferrer">Wise · personal transfers <span aria-hidden="true">↗</span></a>
-            <a class="affiliate-link" href="https://remitly.com/us/en/business?utm_source=receiver_app&amp;utm_medium=referral&amp;utm_campaign=refer_a_business&amp;rr=92ff7ca5" target="_blank" rel="sponsored noopener noreferrer">Remitly · business transfers only <span aria-hidden="true">↗</span></a>
+          <div class="provider-category">
+            <h4>Popular international services</h4>
+            <ul class="provider-list">
+              <li><a href="https://www.remitly.com/" target="_blank" rel="noopener noreferrer">Remitly <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://wise.com/invite/ahpc/echaviar" target="_blank" rel="sponsored noopener noreferrer">Wise <span aria-hidden="true">↗</span><span class="referral-tag">Referral</span></a></li>
+              <li><a href="https://www.westernunion.com/" target="_blank" rel="noopener noreferrer">Western Union <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.moneygram.com/" target="_blank" rel="noopener noreferrer">MoneyGram <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.worldremit.com/" target="_blank" rel="noopener noreferrer">WorldRemit <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.riamoneytransfer.com/" target="_blank" rel="noopener noreferrer">Ria Money Transfer <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.xoom.com/" target="_blank" rel="noopener noreferrer">Xoom <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
+          <div class="provider-category">
+            <h4>Middle East remittance</h4>
+            <ul class="provider-list">
+              <li><a href="https://alansariexchange.com/" target="_blank" rel="noopener noreferrer">Al Ansari Exchange <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://luluexchange.com/" target="_blank" rel="noopener noreferrer">LuLu Exchange <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+          <div class="provider-category">
+            <h4>OFW-focused and Philippines services</h4>
+            <ul class="provider-list">
+              <li class="provider-unlinked"><span>EEC International</span><small>Confirm the exact provider and its official website through a trusted local branch before using it.</small></li>
+              <li><a href="https://lulumoney.com.ph/" target="_blank" rel="noopener noreferrer">LuLu Money Philippines <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.coins.ph/en-ph" target="_blank" rel="noopener noreferrer">Coins.ph <span aria-hidden="true">↗</span><small>Some international transfers may involve crypto conversion; check the route, fees, risks, and local availability.</small></a></li>
+            </ul>
+          </div>
+          <p class="business-referral"><a href="https://remitly.com/us/en/business?utm_source=receiver_app&amp;utm_medium=referral&amp;utm_campaign=refer_a_business&amp;rr=92ff7ca5" target="_blank" rel="sponsored noopener noreferrer">Remitly business transfers <span aria-hidden="true">↗</span></a> <span>Business payments only, not for individual family remittances. This is a referral link; the author may earn a commission where offered.</span></p>
         </div>
+        <aside class="remittance-safety" aria-label="Important money transfer safety warning">
+          <span class="remittance-safety-icon" aria-hidden="true">!</span>
+          <div>
+            <h3>Send only to people you know and have verified</h3>
+            <p>Use remittances for legitimate recipients such as close family and trusted acquaintances whose identity you have independently confirmed. Do not send money to people you just met online, strangers asking for urgent help, or anyone promising guaranteed or unusually large investment returns. A transfer provider cannot make a recipient or investment trustworthy.</p>
+          </div>
+        </aside>
         <p class="disclaimer">Rates are indicative mid-market estimates and may differ from your bank or remittance provider.</p>
       </section>
 
@@ -413,6 +492,13 @@
         </nav>
       </section>
     </main>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+      <span>Top</span>
+    </button>
 
     <footer class="emergency-bar">
       <div class="emergency-copy">

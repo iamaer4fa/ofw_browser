@@ -175,6 +175,7 @@ function setCurrencyForDestination(destination) {
   if ([...currencySelect.options].some(({ value }) => value === destination.currency)) {
     currencySelect.value = destination.currency;
     updateRemittanceEstimate();
+    updateQuoteCurrencyLabels();
   }
 }
 
@@ -514,28 +515,121 @@ async function initializeTimezone() {
   updateClocks();
 }
 
-function updateQuoteComparison() {
-  const first = document.getElementById("quote-a").value.trim();
-  const second = document.getElementById("quote-b").value.trim();
+function updateQuoteCurrencyLabels() {
+  const currencyCode = document.getElementById("remit-currency").value;
+  document.querySelectorAll(".quote-currency-code").forEach((label) => {
+    label.textContent = currencyCode;
+  });
+  document.querySelectorAll("[data-quote-row]").forEach((row, index) => {
+    const offerNumber = index + 1;
+    const rateInput = row.querySelector("[data-quote-rate]");
+    const rateLabel = rateInput.previousElementSibling;
+    const feeInput = row.querySelector("[data-quote-fee]");
+    rateLabel.textContent = `Offer ${offerNumber} exchange rate, PHP per one ${currencyCode}`;
+    rateInput.placeholder = "e.g. 57.2";
+    rateInput.dataset.examplePlaceholder = rateInput.placeholder;
+    feeInput.placeholder = `e.g. ${currencyCode} 3.99`;
+    feeInput.dataset.examplePlaceholder = feeInput.placeholder;
+    const deliveryInput = row.querySelector("[data-quote-delivery]");
+    deliveryInput.dataset.examplePlaceholder = deliveryInput.placeholder;
+  });
+}
+
+function resetQuoteComparison() {
+  document.querySelectorAll("[data-quote-row]").forEach((row) => {
+    row.removeAttribute("data-best");
+    row.querySelectorAll("[aria-invalid='true']").forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+    row.querySelectorAll("[data-quote-rate], [data-quote-fee], [data-quote-delivery]").forEach((input) => {
+      input.placeholder = input.dataset.examplePlaceholder;
+    });
+  });
+  updateQuoteCurrencyLabels();
+  document.getElementById("quote-result").textContent = "Quote details changed. Compare again to refresh the result.";
+}
+
+function compareRemittanceQuotes(event) {
+  event.preventDefault();
   const result = document.getElementById("quote-result");
-  if (!first || !second) {
-    result.textContent = "Compare the final PHP amount after fees.";
+  const sendAmountInput = document.getElementById("remit-amount");
+  const sendAmount = Number(sendAmountInput.value);
+  const currency = document.getElementById("remit-currency").value;
+  const rows = [...document.querySelectorAll("[data-quote-row]")];
+  const offers = [];
+  let firstInvalidInput = null;
+
+  rows.forEach((row) => {
+    row.removeAttribute("data-best");
+    row.querySelectorAll("[aria-invalid='true']").forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+  });
+  sendAmountInput.removeAttribute("aria-invalid");
+
+  if (!sendAmountInput.value.trim() || !Number.isFinite(sendAmount) || sendAmount <= 0) {
+    sendAmountInput.setAttribute("aria-invalid", "true");
+    result.textContent = "Enter a send amount greater than zero before comparing offers.";
+    sendAmountInput.focus();
     return;
   }
 
-  const amountA = Number(first);
-  const amountB = Number(second);
-  if (!Number.isFinite(amountA) || !Number.isFinite(amountB) || amountA < 0 || amountB < 0) {
-    result.textContent = "Enter valid, non-negative PHP amounts.";
+  rows.forEach((row, index) => {
+    const providerInput = row.querySelector("[data-quote-provider]");
+    const receivedInput = row.querySelector("[data-quote-received]");
+    const rateInput = row.querySelector("[data-quote-rate]");
+    const hasAnyDetails = [...row.querySelectorAll("input, select")]
+      .some((input) => input.value.trim() !== "");
+    if (!hasAnyDetails) return;
+
+    let rowIsValid = true;
+    if (!providerInput.value.trim()) {
+      providerInput.setAttribute("aria-invalid", "true");
+      firstInvalidInput ??= providerInput;
+      rowIsValid = false;
+    }
+    const received = Number(receivedInput.value);
+    if (!receivedInput.value.trim() || !Number.isFinite(received) || received < 0) {
+      receivedInput.setAttribute("aria-invalid", "true");
+      firstInvalidInput ??= receivedInput;
+      rowIsValid = false;
+    }
+    if (rateInput.value.trim() && (!Number.isFinite(Number(rateInput.value)) || Number(rateInput.value) <= 0)) {
+      rateInput.setAttribute("aria-invalid", "true");
+      firstInvalidInput ??= rateInput;
+      rowIsValid = false;
+    }
+    if (rowIsValid) {
+      offers.push({
+        row,
+        name: providerInput.value.trim(),
+        received,
+        index
+      });
+    }
+  });
+
+  if (firstInvalidInput) {
+    result.textContent = "Complete the provider name and final PHP amount for each offer you started, and check any exchange rate entered.";
+    firstInvalidInput.focus();
     return;
   }
-  if (amountA === amountB) {
-    result.textContent = `Both quotes deliver ${formatPesos(amountA)}.`;
-  } else {
-    const better = amountA > amountB ? "Quote A" : "Quote B";
-    const difference = Math.abs(amountA - amountB);
-    result.textContent = `${better} delivers ${formatPesos(difference)} more after the quoted fees.`;
+  if (offers.length < 2) {
+    result.textContent = "Enter at least two provider names and their final PHP amounts for the same send amount.";
+    return;
   }
+
+  offers.forEach(({ row }) => {
+    row.querySelectorAll("[data-quote-rate], [data-quote-fee], [data-quote-delivery]").forEach((input) => {
+      if (!input.value.trim()) input.placeholder = "Not provided";
+    });
+  });
+  const highestAmount = Math.max(...offers.map(({ received }) => received));
+  const highestOffers = offers.filter(({ received }) => received === highestAmount);
+  highestOffers.forEach(({ row }) => row.setAttribute("data-best", "true"));
+  const offerNames = highestOffers.map(({ name }) => name).join(" and ");
+  const topResult = highestOffers.length === 1 ? "has" : "tie for";
+  result.textContent = `${offerNames} ${topResult} the highest entered quote at ${formatPesos(highestAmount)} for ${sendAmount} ${currency}. Also weigh the fee, delivery estimate, payout method, and provider legitimacy.`;
 }
 
 function formatPesos(amount) {
@@ -987,9 +1081,20 @@ document.getElementById("timezone-select").addEventListener("change", async (eve
 });
 
 document.getElementById("remit-amount").addEventListener("input", updateRemittanceEstimate);
-document.getElementById("remit-currency").addEventListener("change", updateRemittanceEstimate);
-document.getElementById("quote-a").addEventListener("input", updateQuoteComparison);
-document.getElementById("quote-b").addEventListener("input", updateQuoteComparison);
+document.getElementById("remit-amount").addEventListener("input", resetQuoteComparison);
+document.getElementById("remit-currency").addEventListener("change", () => {
+  updateRemittanceEstimate();
+  updateQuoteCurrencyLabels();
+  resetQuoteComparison();
+});
+document.getElementById("quote-comparison").addEventListener("submit", compareRemittanceQuotes);
+document.getElementById("quote-comparison").addEventListener("input", (event) => {
+  if (event.target.matches("input, select")) {
+    event.target.removeAttribute("aria-invalid");
+    resetQuoteComparison();
+  }
+});
+document.getElementById("quote-comparison").addEventListener("change", resetQuoteComparison);
 
 document.getElementById("scam-check-form").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -1122,6 +1227,67 @@ document.getElementById("clear-expenses").addEventListener("click", async () => 
   }
 });
 
+const backToTopButton = document.getElementById("back-to-top");
+const scrollSentinel = document.getElementById("scroll-sentinel");
+let hasScrolledPastTop = false;
+let usedStickyControl = false;
+let isReturningToTop = false;
+
+function updateBackToTopVisibility() {
+  backToTopButton.hidden = !(hasScrolledPastTop || usedStickyControl || isReturningToTop);
+}
+
+function resetBackToTopAtPageTop() {
+  if (window.scrollY > 1) return;
+  hasScrolledPastTop = false;
+  usedStickyControl = false;
+  isReturningToTop = false;
+  updateBackToTopVisibility();
+}
+
+document.querySelector(".sticky-shell").addEventListener("click", (event) => {
+  if (!(event.target instanceof Element) || !event.target.closest("a, button, summary")) return;
+  usedStickyControl = true;
+  updateBackToTopVisibility();
+});
+
+if ("IntersectionObserver" in window) {
+  const topObserver = new IntersectionObserver(([entry]) => {
+    hasScrolledPastTop = !entry.isIntersecting;
+    resetBackToTopAtPageTop();
+    updateBackToTopVisibility();
+  }, { rootMargin: "120px 0px 0px 0px" });
+  topObserver.observe(scrollSentinel);
+} else {
+  window.addEventListener("scroll", () => {
+    hasScrolledPastTop = window.scrollY > 120;
+    resetBackToTopAtPageTop();
+    updateBackToTopVisibility();
+  }, { passive: true });
+}
+
+backToTopButton.addEventListener("click", () => {
+  if (window.scrollY <= 1) {
+    resetBackToTopAtPageTop();
+    return;
+  }
+  usedStickyControl = false;
+  isReturningToTop = true;
+  updateBackToTopVisibility();
+
+  const finishScrollToTop = () => {
+    if (window.scrollY > 1) return;
+    window.removeEventListener("scroll", finishScrollToTop);
+    resetBackToTopAtPageTop();
+  };
+  window.addEventListener("scroll", finishScrollToTop, { passive: true });
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  });
+  finishScrollToTop();
+});
+
 populateSelect(
   document.getElementById("remit-currency"),
   CURRENCIES.map(({ code, label, symbol }) => ({
@@ -1130,6 +1296,7 @@ populateSelect(
   })),
   "USD"
 );
+updateQuoteCurrencyLabels();
 initializeTimezone();
 void initializeDisplayPreferences();
 void initializeBudget();
