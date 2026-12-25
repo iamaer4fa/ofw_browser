@@ -471,6 +471,17 @@ li {
   margin-block-start: 1.5rem;
 }
 
+.version-note {
+  margin-block: 0.8rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-note strong {
+  color: var(--ink);
+}
+
 .button-dark {
   color: #fffefa;
   background: var(--navy);

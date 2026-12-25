@@ -114,6 +114,7 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.4.9 | 2026-12-25 | Prepared a corrected release package with the news and social pages at the extension root; clarified Firefox and Edge reload/reinstall steps. | Draft |
 | 0.4.7 | 2026-12-25 | Added a compact back-to-top button after scrolling or using the sticky feature navigation. | Draft |
 | 0.4.8 | 2026-12-25 | Added a topic-grouped Philippines news page with publisher-attributed RSS excerpts, a social-platform directory, narrowly scoped publisher host permissions, and return-to-top controls on resource pages. | Draft |
 | 0.4.6 | 2026-12-25 | Added categorized remittance provider links, recipient and investment scam warning, and a three-offer quote comparison for rate, fee, recipient PHP, delivery, and payout method. | Draft |
@@ -142,7 +143,7 @@ The dashboard layout adapts to narrow screens, but mobile browser extension supp
 1. Create a Chrome Web Store developer account in the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) and complete the current account setup.
 2. Confirm the manifest version, feature description, permissions, privacy disclosures, and support contact. Set a public, stable privacy-policy URL; the policy and dashboard disclosures must match.
 3. Use the included 128×128 PNG store icon. Capture at least one current 1280×800 or 640×400 screenshot showing the actual extension UI, not a mockup; refresh additional screenshots if desired.
-4. From the `browser_extension` directory, create a ZIP containing the runtime files only: `manifest.json`, `newtab.html`, `newtab.js`, `news.html`, `news.js`, `social.html`, `resource-pages.js`, `budget-crypto.js`, `styles.css`, `scam-check.js`, `popup.html`, `popup.js`, `popup.css`, and the `icons/` PNGs referenced by the manifest. Exclude `CHROMEWEBSTORE.md`, `PRIVACY.md`, preview images, development files, and unrelated files.
+4. From the `browser_extension` directory, create a ZIP containing the runtime files only: `manifest.json`, `newtab.html`, `newtab.js`, `news.html`, `news.js`, `social.html`, `resource-pages.js`, `budget-crypto.js`, `styles.css`, `scam-check.js`, `popup.html`, `popup.js`, `popup.css`, and the `icons/` PNGs referenced by the manifest. Keep `news.html` and `social.html` at the ZIP root beside `manifest.json`; exclude `CHROMEWEBSTORE.md`, `PRIVACY.md`, preview images, development files, and unrelated files.
 5. Upload the ZIP in the dashboard, complete Store Listing, Privacy, and Distribution sections, then submit it for review. Review and publishing times vary; check the dashboard for status or requested changes.
 6. Before each update, increase `version` in `manifest.json`, refresh listing/screenshots if needed, and upload a new ZIP.
 
@@ -162,7 +163,7 @@ Official instructions: [Publish a Microsoft Edge extension](https://learn.micros
 1. Set a stable, unique Gecko ID controlled by the publisher before first signing. Avoid a personal email address; changing the ID after release creates a different add-on.
 2. For desktop local testing, open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** and select `manifest.json` (not the ZIP). This temporary installation is removed when Firefox closes.
 3. For a normal Firefox release, do not install the unsigned ZIP from `about:addons`; Firefox rejects it by design. Create an AMO developer account, submit the package through the AMO Developer Hub, complete the listing and data-collection disclosures, and request signing. Choose a public listing or self-distribution (unlisted); both require Mozilla signing.
-4. Install or distribute the signed `.xpi` produced by AMO. Renaming the unsigned ZIP to `.xpi` does not sign it. For Android, keep the `gecko_android` minimum version in the manifest and test the signed add-on in Firefox for Android; open the dashboard from the add-on action because Android does not support this extension's new-tab override.
+4. Install or distribute the signed `.xpi` produced by AMO. Renaming the unsigned ZIP to `.xpi` does not sign it. Confirm the archive includes `news.html` and `social.html` beside `manifest.json`; uploading an updated XPI is required to update an existing installation. For Android, keep the `gecko_android` minimum version in the manifest and test the signed add-on in Firefox for Android; open the dashboard from the add-on action because Android does not support this extension's new-tab override.
 5. Test the signed XPI in a clean Firefox profile before publishing. Confirm the desktop new-tab page, the Android action/dashboard path, and user-initiated page scan work; restricted pages should fail gracefully.
 
 Official instructions: [Signing and distribution overview](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/), [submit an add-on to AMO](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/), and [Safari Web Extensions](https://developer.apple.com/documentation/safariservices/safari-web-extensions).

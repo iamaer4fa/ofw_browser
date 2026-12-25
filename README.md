@@ -35,6 +35,14 @@ The extension uses its readable HTML, CSS, and JavaScript files directly. There 
 
 To test the budget encryption helper, run `node --test tests/budget-crypto.test.js`. This test does not generate extension files. Validate JavaScript syntax with `node --check newtab.js`, `node --check news.js`, and `node --check resource-pages.js`.
 
+## Updating an installed extension
+
+The dashboard links to `news.html` and `social.html` as pages inside the extension. Keep both files at the extension root beside `manifest.json` in every ZIP/XPI; they do not need `web_accessible_resources` because navigation starts from another extension page. If Firefox shows “File not found” for `moz-extension://…/news.html` or `social.html`, the installed package is missing those files or is an older build—the link has resolved, but that package cannot serve the page.
+
+- **Edge unpacked install:** open `edge://extensions` and select **Reload** for the extension loaded from this `browser_extension` folder. For a store package, upload and install an updated ZIP containing both pages at its root.
+- **Firefox temporary install:** open `about:debugging#/runtime/this-firefox` and reload the temporary add-on from this folder's `manifest.json`.
+- **Firefox signed install:** create a new versioned package with both pages at its root, submit it to AMO, then install the newly signed XPI. Editing the local source folder does not update an already installed XPI.
+
 ## Browser notes
 
 - **Chrome and Edge desktop:** Load the extension directory as an unpacked extension, or package the runtime files listed above. The news page fetches only the three named publishers' RSS feeds.
