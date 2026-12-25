@@ -40,4 +40,4 @@ This policy will be updated if the extension's data practices change. The date a
 
 ## Contact
 
-Before publication, replace this line with a monitored support email: **[Add publisher contact email]**.
+For privacy questions, contact the developer through the [project's GitHub issue tracker](https://github.com/iamaer4fa/ofw_browser/issues). Please do not include personal or sensitive information in a public issue.

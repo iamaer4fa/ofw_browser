@@ -30,7 +30,7 @@ Productivity
 
 **Single Purpose**
 
-Provides overseas Filipino workers a new-tab dashboard for destination-country services, Philippine support, money planning, and user-initiated local scam red-flag checks.
+Provides overseas Filipino workers with a personal new-tab dashboard that brings destination-country and Philippine support resources, money-planning tools, and user-initiated local scam-awareness checks together in one place.
 
 **Primary Language**
 
@@ -53,10 +53,10 @@ The store and extension icons are present at 16×16, 48×48, and 128×128 PNG si
 
 | Permission | Type | Justification |
 |------------|------|---------------|
-| `storage` | permissions | Saves the chosen destination, display preferences, recent exchange-rate cache, local budget-profile metadata, and encrypted budget entries in the browser profile. Temporary unlock material is held only in browser-session memory. |
-| `https://open.er-api.com/*` | host_permissions | Retrieves the public exchange-rate data displayed in the dashboard and used for the on-page PHP estimate. No remittance amount is included in the request. |
-| `activeTab` | permissions | Grants temporary access to the current page only after the user clicks the extension toolbar icon, so the user can request a local safety check. |
-| `scripting` | permissions | Reads visible text, the declared language, and up to 40 links from the active page after the user requests a scan; the data is processed locally and is not saved or transmitted. |
+| `storage` | permissions | Stores the user's chosen work destination, theme and text-size preferences, and cached exchange rates in the browser profile. If the user opts into budgeting, it also stores the local profile metadata and encrypted budget records; temporary unlock material is kept in browser-session storage. The extension does not sync this information to a cloud account. |
+| `activeTab` | permissions | Grants temporary access to the current page only after the user opens the extension and requests **Scan this page**. The extension does not continuously monitor tabs or request standing access to websites. |
+| `scripting` | permissions | Runs a one-time read on the active page after the user's scan request to collect up to 50,000 characters of visible text, the page's declared language, and up to 40 links. The extension analyzes this data locally and does not save or transmit it. |
+| `https://open.er-api.com/*` | host_permissions | Requests public PHP-based exchange-rate data from open.er-api.com for the dashboard's indicative rates and conversion estimate. The request does not include the user's transfer amount, budget, or page contents; the service may receive ordinary connection metadata such as the IP address. |
 
 ## Privacy & Data Use
 
@@ -88,7 +88,7 @@ The extension fetches public rates from open.er-api.com. The request contains no
 
 **Privacy Policy URL**
 
-Not published yet. Host `PRIVACY.md` at a stable public URL and enter that URL in the Chrome Developer Dashboard before submission. Replace its support-contact placeholder first.
+https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 
 ## Distribution
 
@@ -101,7 +101,7 @@ Not published yet. Host `PRIVACY.md` at a stable public URL and enter that URL i
 
 **Contact Email**: [Add a monitored support email]
 
-**Support URL / Email**: [Add a public support page or email]
+**Support URL / Email**: https://github.com/iamaer4fa/ofw_browser/issues
 
 **Homepage URL**: [Add project homepage, if available]
 
