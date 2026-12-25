@@ -10,6 +10,10 @@
 - User-requested page checks for common scam red flags and possible language mismatches.
 - Dark theme, adjustable text size, and shortcuts to dashboard sections.
 
+## Demo
+
+Visit the [OFW Home demo website](https://iamaer4fa.github.io/ofw_browser/).
+
 ## Privacy and safety
 
 There is no online account, analytics, or developer-operated user-data server. Preferences, destination selection, and cached rates stay in the browser profile. Budget entries are encrypted locally; the passphrase is not stored or sent. Older budget data may remain unencrypted until migrated. Exchange-rate requests go to `open.er-api.com`, and searches entered on the dashboard are sent to Google. Third-party sites have their own privacy practices; optional referral links may earn the author a commission or reward at no extra cost.
