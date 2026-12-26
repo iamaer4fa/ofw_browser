@@ -113,7 +113,7 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 ## Version History
 
 | Version | Date | Changes | Status |
-|---------|------|---------|--------|
+| 0.5.0 | 2026-12-25 | Fix zip file archive. | Draft |
 | 0.4.9 | 2026-12-25 | Prepared a corrected release package with the news and social pages at the extension root; clarified Firefox and Edge reload/reinstall steps. | Draft |
 | 0.4.7 | 2026-12-25 | Added a compact back-to-top button after scrolling or using the sticky feature navigation. | Draft |
 | 0.4.8 | 2026-12-25 | Added a topic-grouped Philippines news page with publisher-attributed RSS excerpts, a social-platform directory, narrowly scoped publisher host permissions, and return-to-top controls on resource pages. | Draft |
