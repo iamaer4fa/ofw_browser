@@ -221,7 +221,7 @@ function renderDestinationServices(destination, autoSelected) {
     {
       title: "Department of Migrant Workers",
       description: "OFW services and advisories",
-      url: "https://www.dmw.gov.ph/"
+      url: "https://dmw.gov.ph/"
     },
     {
       title: "OWWA",
