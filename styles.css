@@ -900,6 +900,17 @@ summary:focus-visible {
   gap: 0.65rem;
 }
 
+.hub-categories {
+  display: grid;
+  gap: 1rem;
+}
+
+.hub-category h3 {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .hub-link {
   display: grid;
   min-width: 0;

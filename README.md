@@ -5,6 +5,7 @@
 ## Features
 
 - Manila and destination-country time, official labor resources, and Philippine OFW support links.
+- A categorized directory of Philippine government, OFW support, benefits, travel, education, and public-service websites.
 - Indicative exchange rates, PHP conversion estimates, and a three-offer remittance comparison for final PHP received, rate, fee, delivery estimate, and payout method.
 - Categorized remittance links for international, Middle East, and OFW-focused services, with a prominent warning about verified recipients and investment scams.
 - Optional local budget profiles with passphrase-encrypted budget entries.
@@ -24,6 +25,7 @@ Visit the [OFW Home demo website](https://iamaer4fa.github.io/ofw_browser/).
 
 - Added a Philippines news page with topic-grouped, publisher-attributed RSS headlines and short publisher-provided descriptions from Inquirer, Rappler, and Philstar.
 - Added a separate directory of social and messaging links, including Facebook, Messenger, Instagram, TikTok, X, Threads, Viber, and WhatsApp.
+- Expanded the government-services directory with categorized links for employment, OFW welfare, benefits, consular services, travel, returning OFWs, government information, and education.
 - Added return-to-top controls to the news and social pages, consistent with the dashboard.
 - Fixed the release ZIP packaging so the news and social pages are included at the extension root beside `manifest.json`. Updated Firefox and Edge reload/reinstall guidance.
 - Updated the demo website to display the current extension version.
