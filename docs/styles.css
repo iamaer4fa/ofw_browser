@@ -482,6 +482,13 @@ li {
   color: var(--ink);
 }
 
+.version-note a {
+  margin-inline-start: 0.5rem;
+  color: var(--gold-dark);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
 .button-dark {
   color: #fffefa;
   background: var(--navy);

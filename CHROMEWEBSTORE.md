@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — OFW Browser — Home Dashboard
 
-> Last Updated: 2026-12-25
+> Last Updated: 2026-12-26
 
 ## Store Listing
 
@@ -113,10 +113,10 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 ## Version History
 
 | Version | Date | Changes | Status |
-| 0.5.0 | 2026-12-25 | Fix zip file archive. | Draft |
+| 0.5.0 | 2026-12-26 | Fixed release ZIP packaging to include the news and social pages at the extension root; documented reload/reinstall steps and updated the demo site's version and release-notes link. | Draft |
 | 0.4.9 | 2026-12-25 | Prepared a corrected release package with the news and social pages at the extension root; clarified Firefox and Edge reload/reinstall steps. | Draft |
-| 0.4.7 | 2026-12-25 | Added a compact back-to-top button after scrolling or using the sticky feature navigation. | Draft |
 | 0.4.8 | 2026-12-25 | Added a topic-grouped Philippines news page with publisher-attributed RSS excerpts, a social-platform directory, narrowly scoped publisher host permissions, and return-to-top controls on resource pages. | Draft |
+| 0.4.7 | 2026-12-25 | Added a compact back-to-top button after scrolling or using the sticky feature navigation. | Draft |
 | 0.4.6 | 2026-12-25 | Added categorized remittance provider links, recipient and investment scam warning, and a three-offer quote comparison for rate, fee, recipient PHP, delivery, and payout method. | Draft |
 | 0.4.5 | 2026-12-25 | Refined the dashboard with a compact sticky header and quick links, searchable exchange-rate table, consolidated Manila clock, and roomier currency selector; removed the direct-support link. | Draft |
 | 0.4.4 | 2026-12-25 | Enabled Firefox for Android add-on compatibility and documented the mobile new-tab limitation and dashboard launch path. | Draft |

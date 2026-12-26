@@ -18,6 +18,18 @@
 
 Visit the [OFW Home demo website](https://iamaer4fa.github.io/ofw_browser/).
 
+## Release notes
+
+### 0.5.0 — December 26, 2026
+
+- Added a Philippines news page with topic-grouped, publisher-attributed RSS headlines and short publisher-provided descriptions from Inquirer, Rappler, and Philstar.
+- Added a separate directory of social and messaging links, including Facebook, Messenger, Instagram, TikTok, X, Threads, Viber, and WhatsApp.
+- Added return-to-top controls to the news and social pages, consistent with the dashboard.
+- Fixed the release ZIP packaging so the news and social pages are included at the extension root beside `manifest.json`. Updated Firefox and Edge reload/reinstall guidance.
+- Updated the demo website to display the current extension version.
+
+News excerpts are not generated or verified by the extension. Check publishers' current RSS reuse and attribution terms before distribution. Firefox for Android can open the dashboard from the add-on popup but does not support this extension's automatic new-tab override.
+
 ## Privacy and safety
 
 There is no online account, analytics, or developer-operated user-data server. Preferences, destination selection, and cached rates stay in the browser profile. Budget entries are encrypted locally; the passphrase is not stored or sent. Older budget data may remain unencrypted until migrated. Exchange-rate requests go to `open.er-api.com`; opening the news page requests publisher RSS feeds from Inquirer, Rappler, and Philstar. Those services may receive standard connection metadata. Searches entered on the dashboard are sent to Google. Third-party sites have their own privacy practices; optional referral links may earn the author a commission or reward at no extra cost.
