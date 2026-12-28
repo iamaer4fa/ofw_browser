@@ -484,8 +484,17 @@ summary:focus-visible {
 }
 
 .section-card[id],
-#money-transfer {
+#money-transfer-services,
+#compare-remittance-quotes {
   scroll-margin-block-start: 1rem;
+}
+
+.section-card[id]:target,
+#money-transfer-services:target,
+#compare-remittance-quotes:target {
+  border-color: var(--gold);
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .section-card {
@@ -1072,6 +1081,46 @@ summary:focus-visible {
   font-size: 0.86rem;
 }
 
+.comparison-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.comparison-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.comparison-toggle::after {
+  color: var(--gold);
+  content: "+";
+  font-size: 1.1rem;
+}
+
+.quote-comparison[open] > .comparison-toggle::after {
+  content: "−";
+}
+
+.quote-comparison > .remit-calculator {
+  margin: 0 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 1rem;
+}
+
+.comparison-toggle:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .comparison-heading p,
 .provider-directory-heading p {
   margin: 0.2rem 0 0;
@@ -1091,10 +1140,17 @@ summary:focus-visible {
 
 .comparison-table {
   width: 100%;
-  min-width: 1030px;
+  min-width: 1320px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.76rem;
+}
+
+.quote-metric {
+  display: block;
+  min-width: 7rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .comparison-table th,
@@ -1996,7 +2052,8 @@ summary:focus-visible {
   .comparison-table select,
   .comparison-table [data-quote-provider],
   .comparison-table [data-quote-delivery],
-  .comparison-table [data-quote-payout] {
+  .comparison-table [data-quote-payout],
+  .comparison-table .quote-metric {
     min-width: 0;
   }
 }

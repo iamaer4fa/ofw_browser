@@ -21,6 +21,15 @@ Visit the [OFW Home demo website](https://iamaer4fa.github.io/ofw_browser/).
 
 ## Release notes
 
+### 0.5.1 — December 28, 2026
+
+- Moved Money Transfer Services above Compare remittance quotes.
+- Made Compare remittance quotes collapsed by default and expandable with its accessible disclosure control.
+- Moved the transfer estimate inside the Compare Quotes disclosure so the estimate and quote form expand together; added per-offer indicative PHP equivalents with above/below differences.
+- Added separate navigation shortcuts for Money Transfer Services and Compare Quotes.
+- Highlighted the active in-page navigation target with a gold border.
+- Made Display Settings close on outside click or Escape.
+
 ### 0.5.0 — December 26, 2026
 
 - Added a Philippines news page with topic-grouped, publisher-attributed RSS headlines and short publisher-provided descriptions from Inquirer, Rappler, and Philstar.

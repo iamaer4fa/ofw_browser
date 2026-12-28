@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — OFW Browser — Home Dashboard
 
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-28
 
 ## Store Listing
 
@@ -113,6 +113,7 @@ https://github.com/iamaer4fa/ofw_browser/blob/main/PRIVACY.md
 ## Version History
 
 | Version | Date | Changes | Status |
+| 0.5.1 | 2026-12-28 | Made Display Settings close on outside click or Escape; highlighted the active in-page navigation target; added separate navigation shortcuts for Money Transfer Services and Compare Quotes; moved the transfer estimate inside the Compare Quotes disclosure; moved services above the comparison; added per-offer indicative peso equivalents and above/below differences; made quote comparison collapsed by default with an accessible disclosure control. | Draft |
 | 0.5.0 | 2026-12-26 | Added categorized Philippine government and public-service links; fixed release ZIP packaging to include the news and social pages at the extension root; documented reload/reinstall steps and updated the demo site's version and release-notes link. | Draft |
 | 0.4.9 | 2026-12-25 | Prepared a corrected release package with the news and social pages at the extension root; clarified Firefox and Edge reload/reinstall steps. | Draft |
 | 0.4.8 | 2026-12-25 | Added a topic-grouped Philippines news page with publisher-attributed RSS excerpts, a social-platform directory, narrowly scoped publisher host permissions, and return-to-top controls on resource pages. | Draft |

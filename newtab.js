@@ -70,6 +70,24 @@ function applyThemePreference(preference) {
   }
 }
 
+function initializeDisplaySettingsDismissal() {
+  const settings = document.querySelector(".display-settings");
+  const summary = settings.querySelector("summary");
+
+  document.addEventListener("click", (event) => {
+    if (settings.open && !settings.contains(event.target)) {
+      settings.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && settings.open) {
+      settings.open = false;
+      summary.focus();
+    }
+  });
+}
+
 async function initializeDisplayPreferences() {
   const themeSelect = document.getElementById("theme-select");
   const fontSizeSelect = document.getElementById("font-size-select");
@@ -444,6 +462,7 @@ async function fetchRates(force = false) {
 }
 
 function updateRemittanceEstimate() {
+  updateQuoteComparisonEstimates();
   const amountInput = document.getElementById("remit-amount");
   const currencySelect = document.getElementById("remit-currency");
   const result = document.getElementById("remit-result");
@@ -477,6 +496,69 @@ function updateRemittanceEstimate() {
     currency: "PHP"
   }).format(pesoEstimate);
   result.textContent = `${amountText} ${currency.code} ≈ ${pesoText}`;
+}
+
+function updateQuoteComparisonEstimates() {
+  const rawSendAmount = document.getElementById("remit-amount").value.trim();
+  const sendAmount = Number(rawSendAmount);
+  const currency = document.getElementById("remit-currency").value;
+  const rate = currentRates?.[currency];
+  const hasValidSendAmount = Boolean(rawSendAmount) &&
+    Number.isFinite(sendAmount) &&
+    sendAmount >= 0;
+  const hasUsableRate = Number.isFinite(rate) && rate > 0;
+  const pesoEquivalent = hasValidSendAmount && hasUsableRate ? sendAmount / rate : null;
+  const hasPesoEquivalent = Number.isFinite(pesoEquivalent);
+
+  document.querySelectorAll("[data-quote-row]").forEach((row) => {
+    const equivalentOutput = row.querySelector("[data-quote-equivalent]");
+    const differenceOutput = row.querySelector("[data-quote-difference]");
+    const rawReceived = row.querySelector("[data-quote-received]").value.trim();
+
+    if (!rawSendAmount) {
+      equivalentOutput.textContent = "Add send amount";
+      differenceOutput.textContent = "Add send amount";
+      return;
+    }
+    if (!hasValidSendAmount) {
+      equivalentOutput.textContent = "Enter valid send amount";
+      differenceOutput.textContent = "Enter valid send amount";
+      return;
+    }
+    if (!hasUsableRate) {
+      equivalentOutput.textContent = "Rates unavailable";
+      differenceOutput.textContent = "Rates unavailable";
+      return;
+    }
+    if (!hasPesoEquivalent) {
+      equivalentOutput.textContent = "Unavailable";
+      differenceOutput.textContent = "Unavailable";
+      return;
+    }
+
+    equivalentOutput.textContent = formatPesos(pesoEquivalent);
+    if (!rawReceived) {
+      differenceOutput.textContent = "Enter recipient PHP";
+      return;
+    }
+
+    const received = Number(rawReceived);
+    if (!Number.isFinite(received) || received < 0) {
+      differenceOutput.textContent = "Enter valid PHP amount";
+      return;
+    }
+
+    const difference = Math.round((received - pesoEquivalent) * 100) / 100;
+    if (!Number.isFinite(difference)) {
+      differenceOutput.textContent = "Unavailable";
+    } else if (difference === 0) {
+      differenceOutput.textContent = `${formatPesos(0)} (at estimate)`;
+    } else {
+      const direction = difference > 0 ? "above" : "below";
+      const sign = difference > 0 ? "+" : "−";
+      differenceOutput.textContent = `${sign}${formatPesos(Math.abs(difference))} ${direction} estimate`;
+    }
+  });
 }
 
 function populateSelect(select, options, selectedValue) {
@@ -547,6 +629,7 @@ function resetQuoteComparison() {
   });
   updateQuoteCurrencyLabels();
   document.getElementById("quote-result").textContent = "Quote details changed. Compare again to refresh the result.";
+  updateQuoteComparisonEstimates();
 }
 
 function compareRemittanceQuotes(event) {
@@ -1296,6 +1379,7 @@ populateSelect(
   })),
   "USD"
 );
+initializeDisplaySettingsDismissal();
 updateQuoteCurrencyLabels();
 initializeTimezone();
 void initializeDisplayPreferences();
