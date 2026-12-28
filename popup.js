@@ -1,6 +1,7 @@
 const scanButton = document.getElementById("scan-page");
 const pageStatus = document.getElementById("page-status");
 const pageResults = document.getElementById("page-results");
+const disclaimerAgreement = document.getElementById("disclaimer-agreement");
 const extensionApi = globalThis.browser ?? globalThis.chrome;
 const DESTINATION_KEY = "ofw_destination_country";
 const THEME_KEY = "ofw_theme_preference";
@@ -23,7 +24,15 @@ async function initializeDisplayPreferences() {
   }
 }
 
+disclaimerAgreement.addEventListener("change", () => {
+  scanButton.disabled = !disclaimerAgreement.checked;
+});
+
 scanButton.addEventListener("click", async () => {
+  if (!disclaimerAgreement.checked) {
+    pageStatus.textContent = "Read and agree to the disclaimer before scanning.";
+    return;
+  }
   scanButton.disabled = true;
   pageResults.replaceChildren();
   pageStatus.textContent = "Checking this page on your device…";
@@ -68,7 +77,7 @@ scanButton.addEventListener("click", async () => {
       ? `${error.message} Some browser pages cannot be scanned.`
       : "Could not scan this page. Some browser pages cannot be scanned.";
   } finally {
-    scanButton.disabled = false;
+    scanButton.disabled = !disclaimerAgreement.checked;
   }
 });
 

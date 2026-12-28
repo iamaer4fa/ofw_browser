@@ -336,11 +336,18 @@
           <span class="verified-note">Checks stay on this device</span>
         </div>
         <p class="safety-intro">Paste a suspicious message, job offer, email, or link for a quick red-flag check. To check a page, click the OFW Browser toolbar icon and choose “Scan this page.” Language checks compare English, Filipino languages, and your selected work-country language; an unexpected language is a caution, not proof of fraud. A URL alone cannot reveal a page's language.</p>
+        <aside class="scam-disclaimer-panel" aria-label="Scam and spam check disclaimer">
+          <p class="safety-disclaimer"><strong>Required disclaimer:</strong> This local red-flag helper is not a foolproof security or fraud-detection system and does not verify identities or guarantee that a message, link, or page is safe. Always perform your own due diligence and verify any concern with the relevant bank, employer, local authorities, DMW, or nearest Philippine Embassy through independently verified contact details before making a decision. No warning does not mean something is safe. The developer is not responsible for any loss or damages arising from your use of this tool or from decisions you make based on its results.</p>
+          <label class="scam-disclaimer-agreement" for="scam-disclaimer-agreement">
+            <input id="scam-disclaimer-agreement" type="checkbox" />
+            <span>I have read and agree to the disclaimer and will independently verify results before acting.</span>
+          </label>
+        </aside>
         <form id="scam-check-form" class="scam-check-form">
           <label for="scam-input">Message or link to check</label>
           <textarea id="scam-input" rows="4" maxlength="10000" placeholder="Paste the text or URL here. Don't include passwords, one-time codes, or account numbers." required></textarea>
           <div class="scam-check-actions">
-            <button class="primary-button" type="submit">Check for red flags</button>
+            <button id="scam-check-button" class="primary-button" type="submit" disabled>Check for red flags</button>
             <span id="scam-status" class="scam-status" aria-live="polite">Nothing is uploaded or saved.</span>
           </div>
         </form>
@@ -353,7 +360,6 @@
             <li>Don't pay unexpected “release,” visa, or processing fees through gift cards, crypto, or a personal account.</li>
           </ul>
         </div>
-        <p class="safety-disclaimer">This is a local red-flag helper, not antivirus or a live threat-intelligence service. It cannot verify identities, links, or every scam; no warning does not mean something is safe. If in doubt, don't click, pay, or reply—contact your bank, local authorities, DMW, or the nearest Philippine Embassy through an independently verified channel.</p>
       </section>
 
       <section id="budget-tracker" class="section-card" aria-labelledby="budget-heading">

@@ -134,6 +134,12 @@
   const RULES = [
     {
       level: "high",
+      title: "Unexpected grant or compensation payout claim",
+      pattern: /\b(?:compensation grant|grant relief|relief payout|payout grant|government grant|cash grant|unclaimed payout|compensation payout|entitlement (?:grant|payout)|beneficiary(?: relief)? payout)\b/i,
+      detail: "Unexpected messages claiming that you have been selected for a grant, relief, compensation, or payout are a common impersonation scam. Verify the claim only through an official government or organization channel."
+    },
+    {
+      level: "high",
       title: "Request for a secret code or password",
       pattern: /\b(?:share|send|tell|reply with|provide|enter|confirm|verify)\b.{0,45}\b(?:otp|one[- ]time (?:password|code)|verification code|bank(?:ing)? pin|password)\b|\b(?:otp|one[- ]time (?:password|code)|verification code|bank(?:ing)? pin|password)\b.{0,45}\b(?:share|send|tell|reply with|provide|enter|confirm|verify)\b/i,
       detail: "A legitimate support agent should not ask you to share an OTP, password, or banking PIN."
@@ -337,6 +343,26 @@
     const signals = RULES
       .filter((rule) => matchesRule(rule, message))
       .map(({ level, title, detail }) => ({ level, title, detail }));
+    const normalizedMessage = message.toLowerCase();
+    const claimsPayout = /\b(?:compensation grant|grant relief|relief payout|payout grant|government grant|cash grant|unclaimed payout|compensation payout|recipient of (?:a |the )?(?:grant|payout)|contact (?:the )?(?:payout )?manager)\b/i.test(normalizedMessage);
+    const usesFreeEmail = /(?:@(?:gmail|yahoo|outlook|hotmail|icloud|aol|proton(?:mail)?|zoho)\.(?:com|net|org)|@(?:[a-z0-9-]+\.)+(?:yahoo|googlemail)\.com)/i.test(normalizedMessage);
+    if (claimsPayout && usesFreeEmail) {
+      signals.push({
+        level: "high",
+        title: "Payout claim uses a personal email account",
+        detail: "A supposed grant or compensation manager is asking you to contact a personal free-email address. Legitimate agencies and financial organizations should provide independently verifiable official contact details."
+      });
+    }
+    const impersonatesAuthority = /\b(?:fbi|federal bureau of investigation|irs|internal revenue service|immigration|customs|police|interpol|dea|dhs|cia)\b/i.test(normalizedMessage);
+    const claimsUnexpectedFunds = /\b(?:unpaid funds?|unclaimed funds?|inherited funds?|inheritance funds?|release (?:of )?(?:your )?funds?|verify (?:your )?(?:beneficiary|funds?)|rightfully belong(?:s)? to you|held by (?:the )?(?:paying )?bank)\b/i.test(normalizedMessage);
+    const requestsPersonalData = /\b(?:first name|middle name|last name|full name|age|occupation|marital status|telephone|fax|residential address|identity|identification)\b/i.test(normalizedMessage);
+    if (impersonatesAuthority && claimsUnexpectedFunds && requestsPersonalData) {
+      signals.push({
+        level: "high",
+        title: "Authority impersonation with a funds claim and identity request",
+        detail: "Government agencies do not randomly offer to release funds by email and ask recipients to send identity details, age, occupation, or addresses. Verify the claim only through an independently found official channel."
+      });
+    }
     const inspectedLinks = allLinks.map(inspectLink).filter(Boolean);
     inspectedLinks.forEach(({ signals: linkSignals }) => signals.push(...linkSignals));
 

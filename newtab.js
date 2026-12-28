@@ -1179,8 +1179,19 @@ document.getElementById("quote-comparison").addEventListener("input", (event) =>
 });
 document.getElementById("quote-comparison").addEventListener("change", resetQuoteComparison);
 
+const scamDisclaimerAgreement = document.getElementById("scam-disclaimer-agreement");
+const scamCheckButton = document.getElementById("scam-check-button");
+
+scamDisclaimerAgreement.addEventListener("change", () => {
+  scamCheckButton.disabled = !scamDisclaimerAgreement.checked;
+});
+
 document.getElementById("scam-check-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  if (!scamDisclaimerAgreement.checked) {
+    document.getElementById("scam-status").textContent = "Read and agree to the disclaimer before checking.";
+    return;
+  }
   const input = document.getElementById("scam-input").value.trim();
   const status = document.getElementById("scam-status");
   const results = document.getElementById("scam-results");

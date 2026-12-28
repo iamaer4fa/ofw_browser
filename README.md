@@ -21,6 +21,13 @@ Visit the [OFW Home demo website](https://iamaer4fa.github.io/ofw_browser/).
 
 ## Release notes
 
+### 0.5.2 — December 28, 2026
+
+- Improved the Scam & spam check to detect authority impersonation combined with unexpected funds claims and requests for personal identity information.
+- Added detection for unsolicited compensation, grant, relief, and payout claims, including payout messages that direct users to personal free-email accounts.
+- Added explicit disclaimers requiring independent verification and due diligence, clarifying that the check is not foolproof, and stating that the developer is not responsible for loss or damages arising from use of the tool or decisions based on its results.
+- Made the dashboard and toolbar disclaimers prominent and added required checkbox acceptance before either scam check can run.
+
 ### 0.5.1 — December 28, 2026
 
 - Moved Money Transfer Services above Compare remittance quotes.
