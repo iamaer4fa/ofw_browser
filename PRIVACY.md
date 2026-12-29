@@ -1,6 +1,6 @@
 # Privacy Policy — OFW Browser — Home Dashboard
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 OFW Browser — Home Dashboard provides Manila and destination clocks, indicative exchange rates, a remittance estimate and user-entered quote comparison, local budget tracking, on-demand scam and language-mismatch checks, display preferences, Philippine news briefs, social-platform links, and links to local labor and Philippine OFW services.
 
@@ -17,6 +17,8 @@ Budget entries remain until removed, cleared in the dashboard, the local profile
 The browser's time zone is used on-device for a best-effort work-country guess; time zones can be shared by multiple countries or regions, so the user can change the destination manually. The extension does not access GPS or use an IP-based location lookup.
 
 Pasted message text is checked locally and is not stored. When the user opens the toolbar menu and explicitly selects “Scan this page,” the extension reads visible page text, the page's declared language, and up to 40 links from that page to run local red-flag and approximate language-mismatch checks. Page text, language metadata, and links are not saved or transmitted. The language check uses local heuristics; a mismatch is only a caution, not evidence of fraud. A pasted URL alone does not reveal the page's language. Restricted browser pages cannot be scanned.
+
+Contract text and selected screenshot images are also checked only in the open extension page. Screenshot OCR uses bundled Tesseract.js files and an English trained-data file, runs in a local web worker, and has persistent OCR caching disabled. Text and images are not uploaded or written to extension storage. Before matching contract rules, the extension masks common labeled identity/contact fields and phone-number patterns in memory; it masks email local-parts while keeping the provider domain for local recruitment-scam detection. This heuristic may not recognize every personal detail, so avoid including sensitive information where possible. OCR is English-only and can misread images. The contract checker does not verify a recruiter or determine legal compliance. DMW salary requirements vary by destination and job, so any comparison minimum must be entered by the user from a current official source.
 
 The remittance amount and manually entered provider quote details (exchange rate, fee, recipient PHP amount, delivery estimate, and payout method) are used only in the open dashboard to calculate an indicative conversion and compare the entries. They are not saved or included in network requests. Comparison results are based only on what the user enters; they are not live provider prices or recommendations.
 

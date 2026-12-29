@@ -11,6 +11,59 @@
     "tinyurl.com"
   ]);
 
+  const SUSPICIOUS_TLDS = new Set([
+    "click",
+    "country",
+    "download",
+    "fit",
+    "loan",
+    "party",
+    "review",
+    "stream",
+    "top",
+    "win",
+    "work",
+    "xyz",
+    "zip"
+  ]);
+
+  const BRAND_HOSTS = {
+    amazon: ["amazon.com", "amazon.co.uk", "amazon.com.ph"],
+    apple: ["apple.com", "icloud.com"],
+    facebook: ["facebook.com", "fb.com"],
+    google: ["google.com", "google.co.uk", "google.com.ph"],
+    instagram: ["instagram.com"],
+    linkedin: ["linkedin.com"],
+    microsoft: ["microsoft.com", "live.com", "office.com", "microsoftonline.com"],
+    netflix: ["netflix.com"],
+    paypal: ["paypal.com", "paypal.me"],
+    whatsapp: ["whatsapp.com"]
+  };
+
+  const RISK_HUBS = [
+    { name: "Cambodia", aliases: ["cambodia"] },
+    { name: "Myanmar", aliases: ["myanmar", "burma"] },
+    { name: "Russia", aliases: ["russia"] },
+    { name: "Malaysia", aliases: ["malaysia"] },
+    { name: "Iraq", aliases: ["iraq"] },
+    { name: "Libya", aliases: ["libya"] }
+  ];
+
+  const ROUTE_LOCATIONS = [
+    { name: "Zamboanga", aliases: ["zamboanga"] },
+    { name: "Tawi-Tawi", aliases: ["tawi[- ]?tawi"] },
+    { name: "Jolo", aliases: ["jolo"] },
+    { name: "Brooke's Point", aliases: ["brooke['’]?s point"] },
+    { name: "Balabac", aliases: ["balabac"] },
+    { name: "Palawan", aliases: ["palawan"] }
+  ];
+
+  const RECRUITMENT_CONTEXT = /\b(?:job|work|employment|employer|recruit(?:er|ers|ment|ing|ed)?|hiring|vacancy|position|worker|salary|wage|deployment)\b/i;
+  const SOURCE_COUNTRIES = [
+    "UAE", "United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait",
+    "Bahrain", "Oman", "Singapore", "Hong Kong", "Taiwan", "Japan",
+    "South Korea", "Philippines"
+  ];
   const LANGUAGE_NAMES = {
     ar: "Arabic",
     bn: "Bengali",
@@ -134,6 +187,30 @@
   const RULES = [
     {
       level: "high",
+      title: "Tourist or visitor visa offered for work",
+      pattern: /\b(?:tourist|visitor|visit)\s+visa\b.{0,100}\b(?:work|job|employment|salary|employer)\b|\b(?:work|job|employment)\b.{0,100}\b(?:tourist|visitor|visit)\s+visa\b/i,
+      detail: "A tourist or visitor visa generally does not authorize employment. Confirm the correct work visa and job authorization with the destination country's official immigration authority before travelling."
+    },
+    {
+      level: "high",
+      title: "Recruitment fee requested through GCash",
+      pattern: /\bg\s*cash\b.{0,50}\b(?:fee|pay|send|transfer|deposit|placement|processing)\b|\b(?:fee|pay|send|transfer|deposit|placement|processing)\b.{0,50}\bg\s*cash\b/i,
+      detail: "Do not send recruitment or processing fees to a personal GCash account. Verify any permitted charges and payment instructions directly with DMW using independently found contact details."
+    },
+    {
+      level: "high",
+      title: "Recruitment fixer or unofficial payment mentioned",
+      pattern: /\bfixers?\b.{0,60}\b(?:fee|pay|send|transfer|gcash|processing|placement)\b|\b(?:fee|pay|send|transfer|gcash|processing|placement)\b.{0,60}\bfixers?\b/i,
+      detail: "A fixer or unofficial intermediary asking for money is a serious warning sign. Verify the recruiter and process with DMW before paying or handing over documents."
+    },
+    {
+      level: "medium",
+      title: "Recruiter directs applicants to chat-only contact",
+      pattern: /\b(?:recruiter|recruitment|agency|job offer|hiring)\b.{0,100}\b(?:only|exclusively)\s+(?:via|through|on)\s+(?:whatsapp|telegram|messenger|facebook|instagram|wechat|viber)\b|\b(?:whatsapp|telegram|messenger|facebook|instagram|wechat|viber)\b.{0,70}\b(?:only|exclusively)\b|\b(?:chat|online)[- ]only\s+(?:recruiter|recruitment|agency|contact)\b/i,
+      detail: "A recruiter who will communicate only through chat is difficult to verify. Independently confirm the agency's identity, physical contact details, job order, and DMW license."
+    },
+    {
+      level: "high",
       title: "Unexpected grant or compensation payout claim",
       pattern: /\b(?:compensation grant|grant relief|relief payout|payout grant|government grant|cash grant|unclaimed payout|compensation payout|entitlement (?:grant|payout)|beneficiary(?: relief)? payout)\b/i,
       detail: "Unexpected messages claiming that you have been selected for a grant, relief, compensation, or payout are a common impersonation scam. Verify the claim only through an official government or organization channel."
@@ -199,6 +276,56 @@
     }
   }
 
+  function normalizeBrandLabel(label) {
+    return label
+      .toLowerCase()
+      .replace(/rn/g, "m")
+      .replace(/0/g, "o")
+      .replace(/1/g, "l")
+      .replace(/3/g, "e")
+      .replace(/5/g, "s")
+      .replace(/8/g, "b");
+  }
+
+  function differsByAtMostOneCharacter(first, second) {
+    if (Math.abs(first.length - second.length) > 1) return false;
+    let firstIndex = 0;
+    let secondIndex = 0;
+    let differences = 0;
+    while (firstIndex < first.length && secondIndex < second.length) {
+      if (first[firstIndex] === second[secondIndex]) {
+        firstIndex += 1;
+        secondIndex += 1;
+        continue;
+      }
+      differences += 1;
+      if (differences > 1) return false;
+      if (first.length >= second.length) firstIndex += 1;
+      if (second.length >= first.length) secondIndex += 1;
+    }
+    return differences + Number(firstIndex < first.length || secondIndex < second.length) <= 1;
+  }
+
+  function isOfficialBrandHost(hostname, officialHosts) {
+    return officialHosts.some((officialHost) =>
+      hostname === officialHost || hostname.endsWith(`.${officialHost}`)
+    );
+  }
+
+  function findImitatedBrand(hostname) {
+    for (const [brand, officialHosts] of Object.entries(BRAND_HOSTS)) {
+      if (isOfficialBrandHost(hostname, officialHosts)) continue;
+      const labels = hostname.split(".").slice(0, -1);
+      if (labels.some((label) => {
+        const parts = normalizeBrandLabel(label).split(/[^a-z0-9]+/).filter(Boolean);
+        return parts.some((part) =>
+          part === brand || differsByAtMostOneCharacter(part, brand)
+        );
+      })) return brand;
+    }
+    return null;
+  }
+
   function inspectLink(value) {
     if (/^\s*(?:javascript|data|file|vbscript):/i.test(value)) {
       return {
@@ -255,6 +382,29 @@
         level: "medium",
         title: "Link uses an unusual network port",
         detail: "Check with the organization before visiting an unexpected address."
+      });
+    }
+    const imitatedBrand = findImitatedBrand(hostname);
+    if (imitatedBrand) {
+      signals.push({
+        level: "high",
+        title: "Link may imitate a well-known brand",
+        detail: `The address resembles ${imitatedBrand} but is not on a recognized ${imitatedBrand} domain. Open the organization's known website directly instead of using this link.`
+      });
+    }
+    const topLevelDomain = hostname.split(".").at(-1);
+    if (SUSPICIOUS_TLDS.has(topLevelDomain)) {
+      signals.push({
+        level: "medium",
+        title: "Link uses a TLD often abused in scams",
+        detail: `The .${topLevelDomain} ending is sometimes used in deceptive links. A TLD alone does not prove a site is malicious; verify the exact domain independently.`
+      });
+    }
+    if (url.href.length > 220 || hostname.split(".").length > 5) {
+      signals.push({
+        level: "medium",
+        title: "Link has an unusually complex address",
+        detail: "Long or deeply nested addresses can hide the real destination. Check the registered domain carefully before opening or signing in."
       });
     }
     return { hostname, signals };
@@ -324,10 +474,43 @@
     return text.split(/[.!?\n]+/).some((sentence) => {
       const credentialAdvice = /\b(?:never|don't|do not|shouldn't|should not|avoid)\s+(?:share|send|tell|reply with|provide|enter|confirm|verify)\b/i.test(sentence);
       const paymentAdvice = /\b(?:never|don't|do not|shouldn't|should not|avoid)\s+pay\b/i.test(sentence);
+      const visaAdvice = /\b(?:never|don't|do not|shouldn't|should not|avoid)\b.{0,30}\b(?:work|accept employment|use)\b/i.test(sentence);
       if (rule.title === "Request for a secret code or password" && credentialAdvice) return false;
       if (rule.title === "Hard-to-reverse payment method mentioned" && paymentAdvice) return false;
+      if (rule.title === "Tourist or visitor visa offered for work" && visaAdvice) return false;
       return rule.pattern.test(sentence);
     });
+  }
+
+  function getLocationSignals(text) {
+    if (!RECRUITMENT_CONTEXT.test(text)) return [];
+    const signals = [];
+    const addLocationSignal = (location, category) => {
+      if (!location.aliases.some((alias) =>
+        new RegExp(`(?:^|[^\\p{L}])(?:${alias})(?:$|[^\\p{L}])`, "iu").test(text)
+      )) return;
+      signals.push({
+        level: "medium",
+        title: category === "hub"
+          ? "Scam-hub location mentioned in a work or recruitment context"
+          : "Trafficking-route location mentioned in a work or recruitment context",
+        detail: `${location.name} appears in the local caution list. This does not mean every job there is fraudulent. Independently verify the employer, work authorization, travel route, and offer with DMW or the nearest Philippine Embassy before travelling or surrendering documents.`
+      });
+    };
+    RISK_HUBS.forEach((location) => addLocationSignal(location, "hub"));
+    ROUTE_LOCATIONS.forEach((location) => addLocationSignal(location, "route"));
+    return signals;
+  }
+
+  function hasThirdCountryRecruitmentRoute(text) {
+    if (!RECRUITMENT_CONTEXT.test(text)) return false;
+    const sources = SOURCE_COUNTRIES.map((country) => country.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    const destinations = RISK_HUBS.flatMap(({ aliases }) => aliases).join("|");
+    const route = new RegExp(
+      `\\bfrom\\s+(?:the\\s+)?(?:${sources})\\b.{0,100}\\bto\\s+(?:${destinations})\\b`,
+      "i"
+    );
+    return route.test(text);
   }
 
   function analyze(text, links = [], options = {}) {
@@ -345,7 +528,7 @@
       .map(({ level, title, detail }) => ({ level, title, detail }));
     const normalizedMessage = message.toLowerCase();
     const claimsPayout = /\b(?:compensation grant|grant relief|relief payout|payout grant|government grant|cash grant|unclaimed payout|compensation payout|recipient of (?:a |the )?(?:grant|payout)|contact (?:the )?(?:payout )?manager)\b/i.test(normalizedMessage);
-    const usesFreeEmail = /(?:@(?:gmail|yahoo|outlook|hotmail|icloud|aol|proton(?:mail)?|zoho)\.(?:com|net|org)|@(?:[a-z0-9-]+\.)+(?:yahoo|googlemail)\.com)/i.test(normalizedMessage);
+    const usesFreeEmail = /(?:@(?:gmail|yahoo|outlook|hotmail|icloud|aol|proton(?:mail)?|zoho)\.(?:com|net|org)|@(?:[a-z0-9-]+\.)+(?:yahoo|googlemail)\.com|\b(?:gmail|yahoo|outlook|hotmail|icloud|aol|protonmail|zoho)\.(?:com|net|org)\b)/i.test(normalizedMessage);
     if (claimsPayout && usesFreeEmail) {
       signals.push({
         level: "high",
@@ -363,6 +546,48 @@
         detail: "Government agencies do not randomly offer to release funds by email and ask recipients to send identity details, age, occupation, or addresses. Verify the claim only through an independently found official channel."
       });
     }
+    if (
+      RECRUITMENT_CONTEXT.test(message) &&
+      /\bfixers?\b/i.test(message) &&
+      !/\b(?:fee|pay|send|transfer|gcash|processing|placement)\b.{0,60}\bfixers?\b|\bfixers?\b.{0,60}\b(?:fee|pay|send|transfer|gcash|processing|placement)\b/i.test(message)
+    ) {
+      signals.push({
+        level: "medium",
+        title: "Unofficial fixer mentioned in a recruitment context",
+        detail: "A fixer or unofficial intermediary makes a job offer harder to verify. Confirm the recruiter, job order, and any payment instructions with DMW before proceeding."
+      });
+    }
+    const recruitmentMentioned = /\b(?:recruiter|recruitment|recruitment agency|manpower agency|job order|placement agency|employment agency)\b/i.test(message);
+    const hasLicenseNumber = /\b(?:dmw|poea)?\s*(?:license|licence)\s*(?:no\.?|number|#|:)\s*(?!not\b|none\b|n\/a\b|pending\b)[A-Z0-9][A-Z0-9/-]*\d[A-Z0-9/-]*\b/i.test(message);
+    if (recruitmentMentioned && !hasLicenseNumber) {
+      signals.push({
+        level: "medium",
+        title: "Recruiter license number not found in the message",
+        detail: "A missing license number in a message does not prove the recruiter is unlicensed. Ask for the agency's exact name and license details, then verify them through DMW's official channels."
+      });
+    }
+    if (hasThirdCountryRecruitmentRoute(message)) {
+      signals.push({
+        level: "high",
+        title: "Third-country recruitment route described",
+        detail: "A job or recruitment route from one country to another high-risk destination can expose workers to coercion or trafficking. Verify the employer, job order, work visa, travel plan, and recruiter with DMW before travelling."
+      });
+    }
+    const salaryRange = /\b(?:US\$|\$|USD\s*)?1,?000\s*(?:-|–|to)\s*(?:US\$|\$|USD\s*)?1,?500\b.{0,24}\b(?:per month|monthly|\/month)\b|\b(?:per month|monthly|\/month)\b.{0,24}\b(?:US\$|\$|USD\s*)?1,?000\s*(?:-|–|to)\s*(?:US\$|\$|USD\s*)?1,?500\b/i.test(message);
+    if (
+      salaryRange &&
+      /\b(?:facebook|instagram|telegram|whatsapp|messenger|social media)\b/i.test(message) &&
+      RISK_HUBS.some(({ aliases }) => aliases.some((alias) =>
+        new RegExp(`(?:^|[^\\p{L}])(?:${alias})(?:$|[^\\p{L}])`, "iu").test(message)
+      ))
+    ) {
+      signals.push({
+        level: "high",
+        title: "High-salary social-media offer linked to a scam-hub location",
+        detail: "A high monthly salary promoted through social media and tied to a scam-hub location deserves serious caution. Independently verify the company, job, visa, and travel arrangements with DMW before replying or travelling."
+      });
+    }
+    signals.push(...getLocationSignals(message));
     const inspectedLinks = allLinks.map(inspectLink).filter(Boolean);
     inspectedLinks.forEach(({ signals: linkSignals }) => signals.push(...linkSignals));
 
@@ -441,6 +666,7 @@
 
   globalThis.OFWScamCheck = {
     analyze,
+    getLocationSignals,
     getAllowedLanguages,
     render,
     resolveDestinationId

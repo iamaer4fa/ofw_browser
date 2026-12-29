@@ -1209,6 +1209,83 @@ document.getElementById("scam-check-form").addEventListener("submit", (event) =>
   status.textContent = "Checked locally. Nothing was uploaded or saved.";
 });
 
+const contractAgreement = document.getElementById("contract-disclaimer-agreement");
+const contractText = document.getElementById("contract-text");
+const contractTextButton = document.getElementById("contract-text-button");
+const contractImageInput = document.getElementById("contract-image");
+const contractImageButton = document.getElementById("contract-image-button");
+const contractStatus = document.getElementById("contract-status");
+const contractResults = document.getElementById("contract-results");
+const contractMinimumSalary = document.getElementById("contract-minimum-salary");
+
+function updateContractButtons() {
+  contractTextButton.disabled = !contractAgreement.checked;
+  contractImageButton.disabled = !contractAgreement.checked || !contractImageInput.files?.length;
+}
+
+contractAgreement.addEventListener("change", updateContractButtons);
+contractImageInput.addEventListener("change", updateContractButtons);
+
+function renderContractReview(text) {
+  const result = OFWContractCheck.analyze(text, {
+    minimumSalary: contractMinimumSalary.value
+  });
+  OFWScamCheck.render(contractResults, result);
+  contractStatus.textContent = "Reviewed locally. Personal details were masked before matching; nothing was uploaded or saved.";
+}
+
+document.getElementById("contract-check-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!contractAgreement.checked) {
+    contractStatus.textContent = "Read and accept the contract-check note before reviewing.";
+    return;
+  }
+  const text = contractText.value.trim();
+  if (!text) {
+    contractStatus.textContent = "Paste contract or offer text, or select an image for OCR.";
+    contractResults.replaceChildren();
+    return;
+  }
+  renderContractReview(text);
+});
+
+document.getElementById("contract-image-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!contractAgreement.checked) {
+    contractStatus.textContent = "Read and accept the contract-check note before reviewing.";
+    return;
+  }
+  const image = contractImageInput.files?.[0];
+  if (!image) {
+    contractStatus.textContent = "Choose a contract or recruiter screenshot first.";
+    return;
+  }
+
+  contractImageButton.disabled = true;
+  contractResults.replaceChildren();
+  try {
+    OFWOCR.validateImageFile(image);
+    contractStatus.textContent = "Starting bundled English OCR locally. The image is not uploaded or saved.";
+    const text = await OFWOCR.extractText(image, ({ status, progress }) => {
+      const percent = Number.isFinite(progress) ? ` ${Math.round(progress * 100)}%` : "";
+      contractStatus.textContent = `Local OCR: ${status ?? "processing image"}${percent}. The image is not uploaded or saved.`;
+    });
+    if (!text.trim()) {
+      contractStatus.textContent = "No readable English text was found. Try a clearer, higher-resolution image.";
+      return;
+    }
+    renderContractReview(text);
+  } catch (error) {
+    console.error("Could not run local contract OCR:", error);
+    contractStatus.textContent = error instanceof Error
+      ? `${error.message} No image was uploaded or saved.`
+      : "Local OCR failed. No image was uploaded or saved.";
+  } finally {
+    contractImageInput.value = "";
+    updateContractButtons();
+  }
+});
+
 document.getElementById("budget-register-button").addEventListener("click", () => {
   setBudgetRegistrationMode(true);
   document.getElementById("budget-profile-passphrase").focus();

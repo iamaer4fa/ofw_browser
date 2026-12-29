@@ -1,8 +1,11 @@
 {
   "manifest_version": 3,
   "name": "OFW Browser — Home Dashboard",
-  "version": "0.5.2",
-  "description": "An OFW dashboard with destination services, money tools, Philippine news, and local scam checks.",
+  "version": "0.6.0",
+  "description": "An OFW dashboard with destination services, money tools, Philippine news, and local scam and contract checks.",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

@@ -336,8 +336,9 @@
           <span class="verified-note">Checks stay on this device</span>
         </div>
         <p class="safety-intro">Paste a suspicious message, job offer, email, or link for a quick red-flag check. To check a page, click the OFW Browser toolbar icon and choose “Scan this page.” Language checks compare English, Filipino languages, and your selected work-country language; an unexpected language is a caution, not proof of fraud. A URL alone cannot reveal a page's language.</p>
+        <a class="secondary-button contract-shortcut" href="#contract-checker">Review an employment contract before signing ↓</a>
         <aside class="scam-disclaimer-panel" aria-label="Scam and spam check disclaimer">
-          <p class="safety-disclaimer"><strong>Required disclaimer:</strong> This local red-flag helper is not a foolproof security or fraud-detection system and does not verify identities or guarantee that a message, link, or page is safe. Always perform your own due diligence and verify any concern with the relevant bank, employer, local authorities, DMW, or nearest Philippine Embassy through independently verified contact details before making a decision. No warning does not mean something is safe. The developer is not responsible for any loss or damages arising from your use of this tool or from decisions you make based on its results.</p>
+          <p class="safety-disclaimer"><strong>Required disclaimer:</strong> This local red-flag helper is not a foolproof security or fraud-detection system, does not query live threat databases, and does not verify identities or guarantee that a message, link, or page is safe. Always perform your own due diligence and verify any concern with the relevant bank, employer, local authorities, DMW, or nearest Philippine Embassy through independently verified contact details before making a decision. No warning does not mean something is safe. The developer is not responsible for any loss or damages arising from your use of this tool or from decisions you make based on its results.</p>
           <label class="scam-disclaimer-agreement" for="scam-disclaimer-agreement">
             <input id="scam-disclaimer-agreement" type="checkbox" />
             <span>I have read and agree to the disclaimer and will independently verify results before acting.</span>
@@ -360,6 +361,42 @@
             <li>Don't pay unexpected “release,” visa, or processing fees through gift cards, crypto, or a personal account.</li>
           </ul>
         </div>
+      </section>
+
+      <section id="contract-checker" class="section-card safety-card" aria-labelledby="contract-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Before you sign or pay</p>
+            <h2 id="contract-heading">Pre-signing contract check</h2>
+          </div>
+          <span class="verified-note">Text and OCR stay on this device</span>
+        </div>
+        <p class="safety-intro">Paste an offer or contract, or select a screenshot for bundled English OCR. The checker looks for clauses and recruitment patterns that deserve review; it cannot determine whether a contract is legal or verify a recruiter.</p>
+        <aside class="contract-privacy-panel" aria-label="Contract checker privacy and limitations">
+          <p><strong>Private, local review:</strong> text and images are analyzed in this browser only, are not uploaded or saved, and common labeled personal details are masked in memory before matching. OCR is English-only and may misread screenshots. This is not legal advice.</p>
+          <p><strong>Salary comparison:</strong> there is no single offline DMW minimum for every job and destination. If you have verified the current DMW-approved monthly minimum for this exact role, enter it below in the same currency as the contract.</p>
+          <label class="contract-disclaimer-agreement" for="contract-disclaimer-agreement">
+            <input id="contract-disclaimer-agreement" type="checkbox" />
+            <span>I understand this is a local red-flag helper, not legal advice, and I will verify the contract and recruiter with DMW before signing or paying.</span>
+          </label>
+        </aside>
+        <label class="contract-minimum-label" for="contract-minimum-salary">
+          Optional verified DMW minimum (monthly, same currency as the contract)
+          <input id="contract-minimum-salary" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter only if verified with DMW" />
+        </label>
+        <form id="contract-check-form" class="contract-check-form">
+          <label for="contract-text">Contract or job-offer text</label>
+          <textarea id="contract-text" rows="8" maxlength="50000" placeholder="Paste the employment terms here. Avoid including personal identifiers if possible."></textarea>
+          <button id="contract-text-button" class="primary-button" type="submit" disabled>Review contract text locally</button>
+        </form>
+        <form id="contract-image-form" class="contract-check-form">
+          <label for="contract-image">Contract or recruiter screenshot (image, up to 12 MB)</label>
+          <input id="contract-image" type="file" accept="image/*" />
+          <p class="contract-help">The bundled English OCR engine runs locally when you start the check. It does not need a connection or save the image.</p>
+          <button id="contract-image-button" class="secondary-button" type="submit" disabled>Extract text from image &amp; review</button>
+        </form>
+        <p id="contract-status" class="scam-status" role="status" aria-live="polite">Read and accept the note above to enable local checks.</p>
+        <div id="contract-results" class="scam-results" aria-live="polite" aria-atomic="true"></div>
       </section>
 
       <section id="budget-tracker" class="section-card" aria-labelledby="budget-heading">
@@ -695,6 +732,9 @@
   </div>
 
   <script src="scam-check.js"></script>
+  <script src="contract-check.js"></script>
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <script src="local-ocr.js"></script>
   <script src="budget-crypto.js"></script>
   <script src="newtab.js"></script>
 </body>

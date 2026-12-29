@@ -1538,6 +1538,86 @@ summary:focus-visible {
   gap: 0.45rem;
 }
 
+.contract-check-form {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.contract-check-form label,
+.contract-minimum-label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.contract-check-form textarea,
+.contract-check-form input[type="file"],
+.contract-minimum-label input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+}
+
+.contract-check-form textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.contract-check-form input[type="file"] {
+  min-height: 44px;
+}
+
+.contract-minimum-label {
+  margin-top: 0.85rem;
+}
+
+.contract-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.contract-privacy-panel {
+  margin: 0.8rem 0;
+  border: 2px solid var(--amber);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.85rem;
+  line-height: 1.5;
+}
+
+.contract-privacy-panel p {
+  margin: 0 0 0.65rem;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.contract-disclaimer-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.contract-disclaimer-agreement input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  accent-color: var(--gold);
+}
+
 .scam-check-form textarea {
   min-height: 96px;
   resize: vertical;

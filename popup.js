@@ -2,6 +2,10 @@ const scanButton = document.getElementById("scan-page");
 const pageStatus = document.getElementById("page-status");
 const pageResults = document.getElementById("page-results");
 const disclaimerAgreement = document.getElementById("disclaimer-agreement");
+const ocrImageInput = document.getElementById("ocr-image");
+const ocrImageButton = document.getElementById("ocr-image-button");
+const ocrStatus = document.getElementById("ocr-status");
+const ocrResults = document.getElementById("ocr-results");
 const extensionApi = globalThis.browser ?? globalThis.chrome;
 const DESTINATION_KEY = "ofw_destination_country";
 const THEME_KEY = "ofw_theme_preference";
@@ -26,6 +30,11 @@ async function initializeDisplayPreferences() {
 
 disclaimerAgreement.addEventListener("change", () => {
   scanButton.disabled = !disclaimerAgreement.checked;
+  ocrImageButton.disabled = !disclaimerAgreement.checked || !ocrImageInput.files?.length;
+});
+
+ocrImageInput.addEventListener("change", () => {
+  ocrImageButton.disabled = !disclaimerAgreement.checked || !ocrImageInput.files?.length;
 });
 
 scanButton.addEventListener("click", async () => {
@@ -78,6 +87,43 @@ scanButton.addEventListener("click", async () => {
       : "Could not scan this page. Some browser pages cannot be scanned.";
   } finally {
     scanButton.disabled = !disclaimerAgreement.checked;
+  }
+});
+
+ocrImageButton.addEventListener("click", async () => {
+  if (!disclaimerAgreement.checked) {
+    ocrStatus.textContent = "Read and agree to the disclaimer before checking an image.";
+    return;
+  }
+  const image = ocrImageInput.files?.[0];
+  if (!image) {
+    ocrStatus.textContent = "Choose a screenshot or image first.";
+    return;
+  }
+  ocrImageButton.disabled = true;
+  ocrResults.replaceChildren();
+  try {
+    OFWOCR.validateImageFile(image);
+    ocrStatus.textContent = "Starting bundled English OCR locally. The image is not uploaded or saved.";
+    const text = await OFWOCR.extractText(image, ({ status, progress }) => {
+      const percent = Number.isFinite(progress) ? ` ${Math.round(progress * 100)}%` : "";
+      ocrStatus.textContent = `Local OCR: ${status ?? "processing image"}${percent}. The image is not uploaded or saved.`;
+    });
+    if (!text.trim()) {
+      ocrStatus.textContent = "No readable English text was found. Try a clearer, higher-resolution image.";
+      return;
+    }
+    const maskedText = OFWContractCheck.maskSensitiveInfo(text);
+    OFWScamCheck.render(ocrResults, OFWScamCheck.analyze(maskedText));
+    ocrStatus.textContent = "Image text checked locally after masking common personal details. Nothing was uploaded or saved.";
+  } catch (error) {
+    console.error("Could not run local screenshot OCR:", error);
+    ocrStatus.textContent = error instanceof Error
+      ? `${error.message} No image was uploaded or saved.`
+      : "Local OCR failed. No image was uploaded or saved.";
+  } finally {
+    ocrImageInput.value = "";
+    ocrImageButton.disabled = !disclaimerAgreement.checked || !ocrImageInput.files?.length;
   }
 });
 
