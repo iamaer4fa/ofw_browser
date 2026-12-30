@@ -156,7 +156,7 @@ Chrome Web Store details: [publish an extension](https://developer.chrome.com/do
 
 1. Load the extension in `edge://extensions` with Developer mode enabled and test the new-tab dashboard, toolbar page scan, storage, and exchange-rate fallback.
 2. Create a Microsoft Edge Add-ons developer account in [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) and complete publisher verification.
-3. Create a ZIP from the same runtime files listed above, then submit it through Partner Center. Complete the listing, privacy/data-use declarations, screenshots, support contact, and review questionnaire.
+3. Create a ZIP from the same runtime files listed above, then submit it through Partner Center. Keep `manifest.json` at the ZIP root and include the unpacked `vendor/tesseract/lang/eng.traineddata` model; do not add nested archives such as `.gz` files. Exclude `README.md` and `PRIVACY.md` from the upload ZIP. Complete the listing, privacy/data-use declarations, screenshots, support contact, and review questionnaire.
 4. Address review feedback and publish when approved. For later updates, increment `manifest.json`'s version and submit an updated package.
 
 Official instructions: [Publish a Microsoft Edge extension](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension).

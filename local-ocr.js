@@ -61,7 +61,7 @@
       corePath: extensionUrl("vendor/tesseract/core"),
       langPath: extensionUrl("vendor/tesseract/lang"),
       cacheMethod: "none",
-      gzip: true,
+      gzip: false,
       workerBlobURL: false,
       logger: ({ status, progress }) => onProgress({ status, progress })
     });
